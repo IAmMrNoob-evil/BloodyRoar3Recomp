@@ -1,0 +1,42 @@
+# Part 11: button commands
+
+= 0x13DE80 | Controller settings: copies those of one player
+= 0x13DEB0 | Controller settings: first values
+Table 0x1F6180: the first 0x10 bytes are not used, then those for Europe and USA, then those for Japan.
+= 0x13DF38 | Controller: turns the pressed buttons into actions
+0x80 punch, 0x40 kick, 0x20 beast, 0x18 guard, 1 and 2 side steps, 0x1000 up, 0x2000 right, 0x4000 down, 0x8000 left.
+= 0x13E02C | Buttons: empties all counters
+= 0x13E06C | Buttons: forgets the directions
+= 0x13E0A8 | Buttons: empties the list of the last ones
+= 0x13E0E0 | Buttons: empties what is pressed now
+= 0x13E100 | Buttons: empties everything
+= 0x13E170 | Escape: was it entered?
+Forward and a guard button. 0 no, 1 too often, 2 yes (the last try is more than ESCAPE KEY pictures ago).
+= 0x13E1C4 | Escape: remembers the try
+= 0x13E1E0 | Side step: up is held, less than 16 pictures after down
+= 0x13E20C | Buttons: counts how long
+For each of 16 buttons: +0x2BC how long it is held, +0x2FC how long ago it was pressed. Makes from it:
++0x374 pressed in the last 5 pictures, +0x376 tapped twice, +0x378 held for 3 pictures or more.
+= 0x13E3B0 | Buttons: keeps the last 16
+A list at +0x344 that empties itself after 60 pictures without a button.
+= 0x13E51C | Buttons: reads those of the fighter
+Turns left and right around by the side he stands on: 0x2000 is always towards the opponent, 0x8000 away from him.
+With mode 1 (+0x124) he always guards, and holding back counts as the guard button. +0x36E held, +0x370 just pressed, +0x372 let go. Goes through the replay (0x1406FC).
+= 0x13E710 | Prints: buttons
+= 0x13E74C | Prints: the last 16 buttons
+= 0x13EA20 | Special attacks: empties the state of all commands
+= 0x13EA54 | Special attacks: forgets the recognised one
+= 0x13EA7C | Throws: forgets the recognised one
+= 0x13EA94 | Jump attacks: forgets the recognised one
+= 0x13EAAC | Special attacks: sets the list of the fighter
+At +0x4FC.
+= 0x13EAB4 | Special attacks: empty
+= 0x13EABC | Special attacks: watches the buttons
+Up to 48 commands at once, 0x14 bytes each: +0 flags, +4 number of the attack, +6 how long it may wait, +8 longest time for everything,
++0xC distance or height, +0x10 its steps. A step is 10 bytes: how many pictures, longest wait, where the buttons come from (see 0x138994, 0 = end), mask, value.
+Flags: 0x40 needs the beast form or a full gauge, 0x80 throw on the floor, 0x100 throw in the air, 0x1000 from the front, 0x2000 from behind,
+0x10000 jump attack, 0x80000 only as a beast, 0x100000 not in the Japanese version.
+The recognised one is kept: special attack +0x504, throw +0x7DC, jump attack +0x7EC. The attack animation is the number + 0x90.
+= 0x13F064 | Prints: recognised special attack
+= 0x13F094 | Prints: recognised jump attack
+= 0x13F0C4 | Prints: recognised throw

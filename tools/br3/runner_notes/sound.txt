@@ -1,0 +1,91 @@
+# Part 28: sound effects and music
+# The work itself is done by SSM.IRX, a program on the second processor. The names of its commands (seen in that file) are in brackets.
+
+= 0x1C3EC0 | Sound: loads its programs
+LIBSD, MODHSYN, MODMIDI and SSM from the folder MODULES.
+= 0x1C3FCC | Sound: ends
+= 0x1C3FE8 | Sound: gets it ready
+Loads the common effects and those of the fights. Echo off.
+= 0x1C4044 | Sound effects: forgets which sets are loaded
+= 0x1C4078 | Sound effects: which file belongs to a set?
+First value the number, second the place. There are five places: 0 common, 1 fight, 2 and 3 the fighters of player 1 and 2, 4 stage or fighter selection.
+Place 0: SE/CMN/CMN10. Place 1: GAME. Place 4: 1 to 9 are STG01 to STG09, 0x100 is SEL.
+Place 2 and 3: 1 ALI, 2 BAK, 3 BUS, 4 GAD, 5 JEN, 6 LON, 7 MAR, 8 RON, 9 SHU, 10 STU, 11 ULI, 12 YUG, 13 MBA, 14 URA, 0x100 M11, 0x101 M12 (music).
+The country (0x1F430E, 1 is USA) decides which files: with 0, Japan, it takes GAME10, SEL10 and xxx10 instead. Those are on this disc too. Gives 1 if that set is there already.
+= 0x1C467C | Sound effects: loads a set
+SE/NAME.CFG says what is in it, SE/NAME.WFP is the sound itself.
+= 0x1C4754 | Music: volume in percent
+Below 0 takes the one from the options.
+= 0x1C47BC | Sound effects: volume in percent
+Below 0 takes the one from the options.
+= 0x1C4808 | Sound: 1 is stereo, 0 is mono
+= 0x1C4830 | Echo: off, at the start
+= 0x1C484C | Echo: off
+= 0x1C4878 | Echo: sets kind and strength
+Ten kinds from 0 to 9.
+= 0x1C4924 | Music: stops it and starts another one
+= 0x1C49D4 | Music out of two sound effects: starts or stops it
+Some music is not on the disc as one file, but as two effects for left and right that play together. First value 0 starts, 3 stops.
+@0x1C4A18: number 10 and 11: effects 0x200 and 0x201 (set M11 or M12)
+@0x1C4A24: number 17: effects 0x136 and 0x138
+@0x1C4A30: number 18: effects 7 and 0xC
+@0x1C4A3C: number 19: effects 8 and 0xD
+@0x1C4A48: number 20: effects 0x137 and 0x139
+= 0x1C4B58 | Music: puts all files into the file table
+= 0x1C4CD4 | Music: name of the file for a number
+STR/NAME.PCM. 0 to 10 are M01 to M11, 12 to 16 are M13 to M17, 21 is M22, 22 is M12. The numbers 11 and 17 to 20 go to 0x1C49D4.
+= 0x1C4E30 | Music: starts a file from the disc
+= 0x1C4E64 | Music: stops
+= 0x1C4EA8 | Music: stops the file from the disc
+Before anything else is read from the disc.
+= 0x1C4EDC | Music: holds
+= 0x1C4EF8 | Music: goes on
+= 0x1C4F14 | Music: stops slowly
+= 0x1C4F30 | Sound row: does a command for music
+0 starts, 1 holds, 2 goes on, 3 stops, 4 stops slowly.
+= 0x1C4FD4 | Sound row: does a command for effects
+0 plays, 3 stops one, or all if the number is below 0. The high half of the number is the place of the set, the low half the number in it: 0x204 is number 4 of player 1's fighter.
+= 0x1C50C8 | Sound: what may be heard
+1 effects of place 0, 2 those of the other places, 4 no effects, 0x10 music, 0x20 no music. The game begins with 0x13.
+= 0x1C50D0 | Sound: switches some of these on
+= 0x1C50E0 | Sound: switches some of these off
+= 0x1C50F4 | Sound: is one of these on?
+= 0x1C5100 | Sound effects: stops all
+= 0x1C5128 | Sound row: puts a command into it
+Everything the game wants to be heard comes through here. First value 0x100 to 0x104 for music, 0x300 and 0x303 for effects (see 0x1C4F30 and 0x1C4FD4).
+Then the number, a value nobody uses, and how many pictures to wait. With 0x1000 it takes a waiting command out again.
+0x300, 9 plays the sound of confirming. Room for 64.
+= 0x1C5218 | Sound row: empties it
+= 0x1C5250 | Sound row: every picture
+Does one command for each picture, the next one follows with the next picture.
+= 0x1C5360 | Sound: empty, called every picture
+= 0x1C5368 | Sound: empty, called every picture
+= 0x1C8938 | Sound program: starts it with the first set (sysSetConfig)
+= 0x1C8B10 | Sound program: ends it (sysShutDown)
+= 0x1C8B8C | Sound program: loads a set into a place (blStart)
+0x19000 bytes for the CFG and 0xFA000 for the WFP. A set for a mod must not be bigger.
+= 0x1C8CEC | Sound program: starts music made of notes (musPlayEntry)
+Nothing calls it directly.
+= 0x1C8D18 | Sound program: stops music made of notes (musPlayStop)
+Nothing calls it directly.
+= 0x1C8D44 | Sound program: plays an effect (sePlayEntry)
+= 0x1C8D7C | Sound program: plays two effects together (sePlayEntry)
+= 0x1C8DC4 | Sound program: stops all effects (sePlayStop)
+= 0x1C8DF0 | Sound program: finds an effect that plays and stops it (seGetEntryID, sePlayStop)
+= 0x1C8E44 | Sound program: plays a file from the disc (pcmPlayEntry)
+= 0x1C8ED4 | Sound program: stops the file (pcmPlayStop)
+= 0x1C8F00 | Sound program: holds the file (pcmPause)
+= 0x1C8F30 | Sound program: lets the file go on (pcmPause)
+= 0x1C8F60 | Sound program: stops the file slowly (pcmPlayStop)
+= 0x1C8F90 | Sound program: connects to it
+= 0x1C9040 | Sound program: gives it a command
+All commands go through here. Third value: 0x100 begin, 0x102 is it ready, 0x103 end, 0x104 echo, 0x105 stereo, 0x107 version, 0x108 its memory, 0x10A load a set, 0x10B echo on or off,
+0x200 to 0x20A music made of notes, 0x300 play effect, 0x301 stop, 0x302 does it play, 0x303 find, 0x30E volume, 0x30F hold, 0x310 play several, 0x311 change,
+0x400 play a file, 0x401 stop, 0x403 change, 0x405 volume, 0x406 hold or go on, 0x407 how far, 0x500 to 0x508 packed files (the game never uses these).
+= 0x1C9700 | Sound program: is the last command done?
+= 0x1C9720 | Sound program: starts a thread for its answers
+= 0x1C9804 | Sound program: ends that thread
+= 0x1C9944 | Sound program: the thread that waits for its answers
+= 0x1C999C | Sound program: gives an answer to the function that wants it
+= 0x1C9BA8 | Sound program: empty
+= 0x1C9BB0 | Sound program: calls something empty

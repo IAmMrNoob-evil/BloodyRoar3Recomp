@@ -1,0 +1,56 @@
+# Part 4: rankings and play data
+# One record per fighter at 0x1F5970, 0x2C bytes each.
+
+= 0x12CD88 | Play data: empty
+= 0x12CD9C | Play data: gives the kind of game
+= 0x12CDCC | Play data: a game is over
+Only for arcade: counts games with 1 coin, 2 to 5 coins, 6 or more, and endings with their time and coins (0x1F5C2C to 0x1F5C40).
+After an ending the bit of the fighter is set at 0x1F4BD0.
+= 0x12CEF8 | Play data: counts a win
+Record of a fighter (0x1F5970 + 0x2C * number): +0 times used, +2 wins, +4 wins and +6 fights against the computer,
++8 wins and +0xA fights against people, +0xC most wins in a row, +0xE + 2 * number wins against this fighter.
+Not in the demo, practice and tests.
+= 0x12CFE0 | Play data: counts a lost fight
+= 0x12D068 | Play data: counts that a fighter was used
+= 0x12D0E8 | Play data: counts the time
+0x1F5C24 since the start, 0x1F5C28 while playing.
+= 0x12D124 | Play data: empties everything that is saved
+0x710 bytes at 0x1F5578.
+= 0x12D14C | Play data: empties the rankings and records
+Nothing in the game calls this.
+= 0x12D194 | Saved data: did something change?
+= 0x12D1A0 | Saved data: check after loading, always says it is good
+= 0x12D1A8 | Saved data: packs it before saving
+Copies the options and the makers' settings to the rankings and records. Result: address 0x1F5578.
+= 0x12D304 | Saved data: how long it is
+= 0x12D30C | Saved data: looks for the makers' mark after loading
+If the first 16 bytes are the turned bits of the text at 0x20C550, DEBUG is switched on (0x1F4B70 = 1). Then it clears the mark.
+The text is BR320001220V000J.
+= 0x12D3AC | Saved data: writes the makers' mark
+Done by SAVE in the makers' memory card menu. After loading such a save DEBUG is on: the simple pause (0x11D0B4) can then go on picture by picture.
+= 0x12D3E8 | Saved data: unpacks it after loading
+Puts the options into effect. The makers' settings go back to their first values. Some options get their normal value again.
+= 0x12D688 | Play data: writes a time as hours, minutes, seconds
+= 0x12D72C | Play data: prints one page
+0: arcade ranking
+1: versus ranking
+2: survival ranking
+3: how often each fighter was used and won
+4: who wins against whom
+5: times and coins
+= 0x12DEC0 | Ranking: first values of one table
+Names HUD, times at 0x1FE108 and 0x1FE130, wins at 0x1FE090, fighters at 0x1FE0B8 and 0x1FE0E0.
+= 0x12DFBC | Ranking: first values of all three tables
+= 0x12E00C | Ranking: which place is this result?
+Parameters: player, table (0 arcade by time, 1 versus by wins, 2 survival by stages). -1 = not good enough.
+Arcade and versus only count with the normal rules or harder: difficulty 3 or more, 2 or more rounds to win, time setting 2 or more.
+= 0x12E1C0 | Ranking: puts a result in
+The worse ones move down by one place.
+= 0x12E32C | Ranking: replaces forbidden names
+22 of them, list at 0x1FE158. They become HUD.
+= 0x12E4E0 | Ranking: prints a table to the makers' screen
+Nothing in the game calls this.
+= 0x12E644 | Ranking: writes a table with the simple letters
+= 0x12E7E8 | Player: first values
+Player 1 starts with Yugo (12), the others with Shina (7).
+= 0x12E884 | Player: first values for a new game

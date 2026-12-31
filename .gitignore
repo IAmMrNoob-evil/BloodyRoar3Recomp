@@ -1,0 +1,41 @@
+# Never share anything of the game: the disc, its files, the code made from it, the built game, saves.
+/game/
+*.iso
+*.bin
+*.cue
+*.img
+SLUS_*
+IMAGE00.*
+PS2Recomp/ps2xRuntime/src/runner/
+ps2_recompiled_*.h
+recomp/work/
+extracted/
+unpacked/
+*.ttm
+*.ti
+*.seq
+*.wfp
+mc0/
+mc1/
+*.exe
+*.dll
+!third_party/**/*.dll
+
+# Your own mods, and what mods write: that can be pieces of the game's memory
+/mods/*
+!/mods/README.txt
+
+# Made by building
+build/
+out/
+logs/
+
+# Written by the game
+br3-settings.ini
+imgui.ini
+pcsx2-gs/
+__pycache__/
+
+# Made by editors; they have the paths of your PC in them
+.vscode/
+.vs/

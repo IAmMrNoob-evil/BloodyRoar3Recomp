@@ -1,0 +1,100 @@
+# Part 26: angles, directions, turning, and small helpers for makers' menus
+
+= 0x120950 | Calculations: makes the tables for sine, cosine and angles
+A full turn is 0x10000 everywhere in the game, 0x4000 is a quarter. Table 0x20C4D4: 0x4000 values of sine, cosine starts 0x1000 further.
+= 0x120BA0 | Calculations: gives the tables back
+= 0x120BE4 | Angle: looks one up in the table
+= 0x120C5C | Angle: from two sides
+0 points along the second side.
+= 0x120E1C | Angle: into degrees
+= 0x120E40 | Degrees: brings one between -180 and 180
+= 0x120EA0 | Degrees: brings three between -180 and 180
+= 0x120EE4 | Degrees: brings one into the range, through the game's own unit
+= 0x120F1C | Degrees: the same for three
+= 0x120F60 | Radians: brings one into the range
+= 0x120FA8 | Radians: brings three into the range
+= 0x120FEC | Radians: brings one into the range, through the game's own unit
+= 0x121020 | Radians: the same for three
+= 0x121064 | Angle of a direction, seen from above
+= 0x121084 | Angle of a direction, up or down
+= 0x1210E0 | Both angles of a direction
+= 0x121170 | Direction from two angles
+= 0x1211FC | Way from two angles and a length
+= 0x12129C | Matrix: turned by two angles
+= 0x121308 | Speed: bounces off a surface
+Loses a part of the speed, as much as asked.
+= 0x1213B4 | Matrix: makes the axes longer or shorter
+= 0x121410 | Matrix: turns around the first axis
+= 0x1214CC | Matrix: turns around the second axis (upright)
+= 0x121588 | Matrix: turns around the third axis
+= 0x121644 | Matrix: turns by three angles, order 1 2 3
+= 0x121698 | Matrix: turns by three angles, order 3 2 1
+= 0x1216EC | Matrix: turns by three angles, order 3 1 2
+= 0x121740 | Matrix: turns by three angles, order 2 1 3
+= 0x121794 | Matrix: turns around any axis
+= 0x1218E0 | Angles: from degrees into the game's unit, four together
+= 0x121910 | Angles: from the game's unit into degrees, four together
+= 0x121AC4 | Direction with roll: into angles in degrees
+= 0x121B64 | Direction with roll: from angles in degrees
+Bones keep their direction this way: three numbers for where they point, the fourth for the roll.
+= 0x121C20 | Turning (quaternion): two after each other
+= 0x121CF8 | Turning (quaternion): the opposite one
+= 0x121D64 | Turning (quaternion): the other way round
+= 0x121D94 | Turning (quaternion): from three angles
+= 0x1221C8 | Turning (quaternion): into three angles
+= 0x12238C | Turning (quaternion): into a matrix
+= 0x12251C | Turning (quaternion): from a matrix
+= 0x1227B0 | Turning (quaternion): turns a place
+= 0x12280C | Turning (quaternion): from a direction with roll
+= 0x1228AC | Turning (quaternion): into a direction with roll
+= 0x122A00 | Turning (quaternion): from two angles
+= 0x122AC8 | Turning (quaternion): from three angles, other order
+= 0x122BF0 | Turning (quaternion): into angles, other order
+= 0x122D20 | Direction with roll: into angles, with other axes
+= 0x17AC78 | Screen: where is this place of the scene?
+Tells also whether it is outside of the picture.
+= 0x17ACC0 | Screen: sets the matrix for the next places
+= 0x17ACDC | Screen: the next place, with the matrix of before
+= 0x17AD14 | Screen: the next place, without waiting for the answer of before
+= 0x17AE6C | Seen or not: sets matrix and box
+= 0x17AEB8 | Seen or not: next corner
+= 0x17AEC8 | Seen or not: next corner that is there already
+= 0x17AED4 | Seen or not: the answer
+= 0x17AEE0 | Seen or not: the answer and the place on the screen
+= 0x17AF44 | Matrix: the scene seen through the view
+= 0x17AF94 | Matrix: puts one together from four rows
+= 0x17AFC0 | Matrix: puts one together from four rows, second name
+= 0x17B094 | Direction: turned by a matrix
+= 0x17B0B8 | Matrix: copies the turning, not the place
+= 0x17B0D8 | Four numbers: keeps them between two values
+= 0x17B0FC | Four numbers: plus
+= 0x17B110 | Direction: into degrees
+= 0x17B19C | Direction: from degrees
+= 0x17B240 | Direction: angle from above in degrees
+= 0x17B280 | Direction: angle up or down in degrees
+= 0x17B2F8 | Direction with roll: into degrees, with the roll
+= 0x17B3E8 | Direction: from degrees, also over the top
+= 0x17B534 | Transfer: starts one of the console's ten channels
+= 0x17B784 | Second processor: sends the small programs for these calculations
+= 0x17B808 | Model: command for how its see-through parts are mixed
+The third value is the same number as in 0x11176C.
+= 0x17B8C0 | Model: the same with one strength for all
+= 0x17B9B8 | Models: works out the bones of all
+= 0x17BA24 | Models: makes all solid again
+= 0x17BCF0 | Bone: copies place, size and direction
+= 0x17BD20 | Bone: sets direction, place and size
+= 0x17BD54 | Bone: gives direction, place and size
+= 0x17BD88 | Clock: goes on and tells whether the time is over
+= 0x17BDB0 | Bone: a pose between two
+= 0x17BE34 | Bone: goes a part of the way to a pose
+= 0x17BF24 | Speed measuring: chooses what is counted
+For the makers: time of the processor, misses of its fast memory and so on.
+= 0x17C034 | Speed measuring: prints the result
+= 0x17D938 | Makers' menu: first values
+= 0x17DAFC | Makers' menu: up and down, from the end to the beginning
+= 0x17DB70 | Makers' menu: left and right, stops at the ends
+= 0x17DBE0 | Makers' menu: left and right, from the end to the beginning
+= 0x17DC54 | Makers' menu: a button switches something on
+= 0x17DC88 | Makers' menu: a button switches something off
+= 0x17DCC0 | Makers' menu: a button switches something over
+= 0x17DCF4 | Makers' menu: runs the function of the entry

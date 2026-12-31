@@ -1,0 +1,40 @@
+# Part 13: replay
+# The game does not record a film. It keeps some full copies of both fighters, camera and stage, and the buttons, and plays from a copy again.
+
+= 0x13F0F8 | Replay: gets ready
+Room for the buttons of both for 1800 pictures (30 seconds). State at 0x20EF68: 0 off, 1 records, 2 records only buttons, 3 plays, 4 is at the end,
+5 plays on to the end and records again, 6 makes a copy now that is kept longer.
+= 0x13F2EC | Replay: gives the memory back
+= 0x13F588 | Replay: effects over the picture
+Bits at 0x1F4268: 1 a picture over everything, 2 grey behind the fighters, 4 a white flash that fades (time at 0x1F426C).
+= 0x13F82C | Replay: its task
+= 0x13F8E4 | Replay: copies memory quickly
+= 0x13F9F4 | Replay: makes a copy
+Of the script, motion and shapes of both fighters, and of the stage.
+= 0x13FBAC | Replay: goes back to a copy
+Result: which picture that was.
+= 0x13FEB4 | Replay: makes a copy with all forms
+Like 0x13F9F4, but with human and beast. Used at the start of a round (copy 3) and for the present (copy 4).
+= 0x140044 | Replay: goes back to a copy with all forms
+= 0x14027C | Replay: gets the memory for 5 copies
+= 0x140618 | Replay: makes a copy now and then
+Three copies take turns, one every 20 pictures. After one that is kept (state 6) the next comes 360 pictures later.
+= 0x1406FC | Replay: buttons of a fighter
+While recording it keeps them, while playing it gives the old ones. This is why the fighters do the same again.
+= 0x14080C | Replay: a new round begins
+= 0x140870 | Replay: records
+= 0x140880 | Replay: records only the buttons
+= 0x140890 | Replay: stops
+= 0x14089C | Replay: plays, first time
+Keeps the present as copy 4 first. Parameter: how many copies back, -1 = from the start of the round.
+= 0x1409B4 | Replay: plays again
+The same without keeping the present.
+= 0x140AB0 | Replay: stops, second one
+= 0x140ABC | Replay: back to the present
+= 0x140AF4 | Replay: sets or asks the state
+Parameter -1 asks.
+= 0x140B10 | Replay: sets or asks if the moment is worth it
+0 no, 1 yes, 0x101, 0x201 and 0x301 yes with one more effect (see 0x13F588).
+= 0x140B2C | Replay: gives its data
+= 0x140B38 | Replay: prints its values
+= 0x140B74 | Replay: is there a copy that is kept?

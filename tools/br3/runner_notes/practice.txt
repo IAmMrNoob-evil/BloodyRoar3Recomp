@@ -1,0 +1,31 @@
+# Part 2: practice mode
+
+= 0x147B90 | Trail behind an arm or leg: starts it
+Called by 0x131FA8 while a fighter moves. Parameters: fighter, which limb, start, end, width, colour.
+Up to 3 pairs of bones for each limb, table 0x1F63B0. Colour of each fighter: table 0x1F63F0. The trail itself is the task 0x1A9978.
+= 0x147E20 | Tells the effect tasks to show something at a bone of a fighter
+Message 0x800, effect 0x11.
+= 0x147ED0 | Pause: starts the controller settings
+= 0x147F0C | Pause: starts the question QUIT?
+= 0x147F5C | Pause: the question QUIT?, its task
+YES or NO, left and right change it. Answer at 0x1F4224: 0 yes, 1 no, 2 cancelled.
+= 0x148200 | Practice menu: help texts for the chosen line
+Nothing in the game calls this. The texts are still there (IT KEEPS STANDING, COMPUTER BATTLE LEVEL 1 ...).
+= 0x148548 | Pause in a fight: makes it
+= 0x14858C | Pause in a fight: runs it
+START opens it. Only the player who opened it can use it. Result is the pause number for 0x1F4058.
+= 0x148914 | Pause in a fight: its lines
+RESUME, CONTROLLER CONFIG., QUIT.
+= 0x148AD0 | Practice menu: makes it
+= 0x148B1C | Practice menu: first values
++0x24 ACTION 0, +0x26 ALL DISPLAY 1, +0x28 GUARD 0, +0x2A KEY DISPLAY 1, +0x2C LEVER RECOVERY 0, +0x2E DAMAGE RECOVERY 0,
++0x30 COUNTER HIT 0, +0x32 BEASTORIZE 0, +0x34 THROW ESCAPE 0.
+= 0x148B48 | Practice menu: runs it
+When it closes it tells all tasks message 0x8000: what the opponent does (0x1F422C = ACTION + 0x11) and the switches (0x1F4230):
+0x80000000 guard, also 0x40000000 when it is on 2, 0x800000 lever recovery, 0x1000000 counter hit, 0x2000000 beastorize,
+0x4000000 throw escape, DAMAGE RECOVERY from bit 27 on.
+In the word that 0x1F54F4 points to: 0x400000 nothing is shown, 0x800000 the pressed buttons are not shown.
+CHARACTER SELECT opens the simple select screen.
+= 0x149238 | Practice menu: its lines
+ACTION: 0 stands, 1 crouches, 2 jumps, 3 escapes, 4 to 8 computer level 1 to 5, 9 blocks after taking damage, 10 throws, 11 defends,
+12 records and repeats buttons, 13 is controlled by a person. With 4 to 8 the lines below are grey.

@@ -1,0 +1,68 @@
+# Part 8: rounds and matches
+# "Player" = the entry at 0x1F5394 (see 0x12AC2C), "fighter" = the figure on the stage (see 0x1369D0), "round" = the data of the match in the script.
+
+= 0x12E8A8 | Player: empty, called at the start of a round
+= 0x12E8B0 | Player: a fight begins
+Counts it at +0x44.
+= 0x12E8C8 | Player: first values when joining
+= 0x12E914 | Player: values after a continue
+One more coin (+0x10) and one more continue (+0x4C), all counters of wins back to 0.
+= 0x12E954 | Player: prints its values
+Nothing in the game calls this.
+= 0x12E9D4 | Player: writes PRESS START BUTTON
+= 0x12EA08 | Player: writes CHALLENGER or CHAMPION n WINS
+When two people play. Champion is who has the flag 4.
+= 0x12EAD8 | Player: writes STAGE n, FINAL STAGE, SPECIAL STAGE or FIGHT n
+= 0x12EC2C | Player: writes the stage and the time
+= 0x12ED78 | Player: writes CONTINUE? and the number
+= 0x12EDF0 | Player: writes PLEASE WAIT
+= 0x12EE24 | Player: writes GAME OVER or AWAITING CHALLENGER
+= 0x12EE8C | Player: writes the right text at the top of the screen
+Two texts take turns, 30 pictures each.
+= 0x12F1C4 | Player: joins the game
+= 0x12F2CC | Player: continues
+When nobody else plays, the computer gets 20 weaker.
+= 0x12F39C | Player: lost
+Second parameter 1: against a person, out at once. 0: the question about continue. Survival is over at once.
+= 0x12F4B8 | Player: is taken out
+Second parameter: 0 just out, 1 game over, 2 the game was won. If nobody is left, the game is over.
+= 0x12F548 | Player: writes the texts, or only the short ones
+= 0x12F5F8 | Player: runs every picture
+Waits for START, counts the question about continue down (cross makes it faster, START continues), and ends it.
+= 0x12F9B0 | Round: first values
+Flags at +0: 0x20 player 1 is a person, 0x40 player 2 is a person, 0x10000 only player 1, 0x20000 only player 2, 0x40000 both, 0x80000 nobody,
+0x100000 last possible round, 0x200 player 1 won the round, 0x400 player 2 won it, 0x100 both are down, 0x800 time is up, 0x80 draw,
+0x1000 the winner is a beast, 0x2000 won without a scratch, 0x4000 player 1 won the fight, 0x8000 player 2 won it.
++0x10 time in 1/60 s (-1 = none), +0x18 number of the round, +0x1C strength of the computer, +0x20 walls.
+Time setting: 0 20 s, 1 40 s, 2 60 s, 3 90 s, 4 none. Survival always has 60 s, hyper beast battle none.
+= 0x12FC28 | Round: first values of a new fight
+= 0x12FC74 | Round: starts the script of the fight
+Script 'cmn/001/0000'.
+= 0x12FCB4 | Round: tells the scripts what happens
+Message 0x4000 with a number: 0 game over, 1 question about continue, 2 and 3 somebody joined, 6 survival is over.
+= 0x12FCD8 | Round: counts the time down
+= 0x12FD00 | Round: runs every picture
+By its state (+0x08): 3 and 4 the fight, 5 the replay after the round.
+= 0x12FD80 | Round: remembers whether this is worth a replay
+A throw, a special attack or a hit in the beast form.
+= 0x12FEE8 | Round: the replay after the last hit
+Shows it from two sides, with fades and slow at the end. Changes the camera with message 0x400.
+= 0x130404 | Round: is it over?
+Somebody is down (flag 0x10 of the fighter) or the time is up. When the time is up, who has more life left in percent wins.
+The time stands still while somebody is in the super beast form. Result 5 = the round is over.
+= 0x130788 | Round: a draw
+Both lose the round. In the deciding round (number -1) only one loses: a person against the computer, the challenger against
+the champion, by chance between two computers.
+= 0x13086C | Round: changes the strength of the computer
+Up by 10 or 15 when the person won, down by 10 when the person lost.
+= 0x130944 | Round: counts it
+Lost rounds are at +0x14 of the fighter. In survival the damage stays for the next fight, less a bit for the time that was left.
+= 0x130B50 | Round: takes the time out of the count and starts the question about continue
+= 0x130BD0 | Round: goes to the next one
+= 0x130C00 | Fight: a player won
+Counts wins: +0x38 in a row against people, +0x40 against the computer, +0x48 without losing a round.
+Unlocks the hidden fighters in arcade: beating Kohryu (13) unlocks him, beating Uranus (14) unlocks Uranus if Kohryu already is.
+= 0x130D70 | Fight: a player lost
+= 0x130E30 | Fight: is it decided?
+Compares the lost rounds of both with the rounds needed (0x1F52C2). When both have them at once, a deciding round follows.
+= 0x130FC0 | Fight: does the loser get the question about continue?

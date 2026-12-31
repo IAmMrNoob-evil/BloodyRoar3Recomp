@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "io_bloody_roar_3"
+version = "1.4.0"
+name = "Bloody Roar 3"
+tagline = "Models, pictures and motions of Bloody Roar 3"
+maintainer = "Bloody Roar 3 Recomp"
+type = "add-on"
+blender_version_min = "4.4.0"
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Import-Export", "Animation"]
+
+[permissions]
+files = "Reads the game's files and writes changed ones into your mod"

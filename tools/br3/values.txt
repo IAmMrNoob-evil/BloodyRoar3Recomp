@@ -1,0 +1,459 @@
+# Bloody Roar 3, US version (SLUS_202.12): what lies where in the memory.
+# A line is: address, size in hex, | what it is. "values.py" reads this file:
+#   python -I tools/br3/values.py 1F5294     says what is at an address
+#   python -I tools/br3/values.py --check    looks for mistakes in this list
+# Words in CAPITALS are the makers' own names, out of their menus and test prints.
+# A name with "?" at the end is a guess from how it is used.
+
+# --- 3D part
+1F3980 90 | drawing commands for normal models, one for each kind of triangles
+1F3A10 A0 | the same for see-through models (0x100EA8 makes them)
+1F3AA8 4 | list of prepared models that is sent now
+1F3AAC 4 | its size?
+1F3AB0 10 | fixed command in front of every model packet
+1F3AC0 340 | where each program of the 3D part (VU1) begins, 0x10 bytes each: 0x14... starts one. Written once by 0x1000C0
+1F3E00 50 | the same for the beginnings of a packet: model, body, directions of light, colours of light
+1F3E50 10 | goes to the 3D part with every model
+1F3EA0 20 | values for cutting and size of the picture (0x101018)
+
+# --- simple letters (8 by 8 points and Japanese ones)
+1F3F28 4 | letters: first number that was asked for at loading
+1F3F2C 4 | size: 0 small, otherwise the bigger letters
+1F3F30 4 | place in the store where the next letter goes
+1F3F34 4 | how many letters fit in the store (100)
+1F3F38 4 | how the text is placed: left, middle, right
+1F3F3C 8 | width and height, 1.0 is normal
+1F3F44 4 | room between letters?
+1F3F48 4 | moves the letters down?
+1F3F4C 4 | their place in the video memory
+1F3F50 4 | how deep in the picture they are
+1F3F54 4 | their colour
+
+# --- the pause and one picture after the other
+1F4058 2 | the game stands still when this is not 0
+1F405A 2 | player who paused, plus 1?
+1F405C 2 | a pause that is asked for, starts with the next picture
+1F405E 2 | pictures the fight still stands still for (a hard hit, a guard breaker)
+1F4060 4 | function that runs the open pause menu
+1F4064 4 | data of that menu
+
+# --- scratch places. Whoever tells a message fills them in first
+1F4070 10 | a place or direction, x y z 1
+1F4080 10 | second place or direction
+1F4090 10 | third one
+1F40A0 10 | fourth one
+1F40B0 40 | a turning (matrix)
+1F40F0 40 | second matrix
+1F4130 40 | third matrix
+1F4170 40 | fourth matrix
+
+# --- the picture
+1F41B0 2 | width of the picture (640)
+1F41B2 2 | height of the picture (224, or 448 in the full-height mode)
+1F41B4 4 | middle of the picture in the count of the graphics chip, 0x800 0x800
+1F41B8 4 | upper left corner in the same count
+1F41BC 4 | angle of view, 0x10000 is a full circle
+1F41C0 40 | a matrix that turns nothing
+1F4204 4 | counts the pictures since the start
+1F420C 1 | which of the two pictures is drawn now
+1F420D 2 | parts of the kind of picture?
+1F420F 1 | 1: full-height mode
+1F4210 1 | CBVSYNC in the makers' menu: waits for a line of the TV?
+1F4211 1 | CBDSYNC in the makers' menu
+1F4212 1 | SLOW: one step of the game every n pictures. 1 is normal
+1F4213 1 | counts down to the next step
+1F4214 1 | 1 while the picture is being swapped
+1F4215 1 | which half of the lines the TV shows, 0 or 1
+1F4216 1 | how many TV pictures passed since the last one of the game
+1F4217 1 | bit 0: the last picture came too late
+1F4218 1 | which screen of the game: 3 title, 6 the game ... see "The screens"
+1F4219 1 | which of the makers' viewers
+1F421A 1 | step of the screen: 1 runs, 0xF0 and up ends
+1F421B 1 | second step, always set back with it
+
+# --- what a message is about
+1F421C 4 | answer: how many have taken the message
+1F4220 4 | kind of effect that is asked for, or the answer of the memory card
+1F4224 4 | answer of a menu that was closed
+1F4228 4 | number: which effect, how hard, which command for the camera
+1F422C 4 | first value for it (strength of a push against a wall, time of a camera way)
+1F4230 4 | second value
+1F4234 4 | third value
+1F4238 4 | bones that carry the effect
+1F423C 4 | the shape that was touched
+1F4240 4 | fighter it is about
+1F4244 4 | second one?
+1F4248 8 | speed, or two angles
+
+# --- video memory, fading
+1F4258 4 | place in the video memory of the picture that is drawn now
+1F425C 4 | place of the one that is shown
+1F4260 4 | place of the depth
+1F4264 4 | first place that is free for pictures of the game
+1F4268 4 | effects over the picture: 1 a picture over everything, 2 grey behind the fighters, 4 a white flash
+1F426C 4 | time of the white flash
+1F4270 4 | a fade runs: 1 and 2 to dark or white, -1 and -2 back
+1F4274 4 | its time so far
+1F4278 4 | how long it takes
+1F427C 4 | 1: models are drawn. 0 while the game is still getting ready
+1F4300 4 | how long the work and the drawing of this picture took, in TV lines
+1F4304 4 | moves the picture on the TV, right and down
+1F4308 4 | the same, for the kind of picture that comes next
+1F430C 2 | kind of picture, +0x10 asks for a new one
+1F430E 1 | COUNTRY: 0 Japan, 1 USA, 2 Europe, 3 Asia
+1F430F 1 | LANGUAGE: 0 Japanese, 1 English
+1F4310 8 | colour of the empty picture: red, green, blue, strength
+1F4318 4 | its depth
+1F4320 4 | bits of the drawing lists. 1 a flat list is open, 2 flat drawing has its own list, 4 a list of models is there, 8 drawing goes into the list of models
+1F4324 4 | way to the 3D part (DMA channel 1)
+1F4328 4 | end of the list of models that is being filled
+1F432C 4 | its beginning
+1F4330 4 | memory of both model lists
+1F4334 4 | second half of it?
+1F4338 4 | beginning of what was not sent yet
+1F433C 4 | size of one model list, 0x28000
+1F4340 4 | way to the drawing part (DMA channel 2)
+1F4344 100 | drawing lists for flat things, 0x10 bytes each: end, beginning, first command, memory
+1F4444 4 | list that is filled now
+1F4448 4 | size of one list
+1F444C 4 | which layer of lists is used, see "In front and behind"
+
+# --- view and light. The camera fills these in
+1F4450 30 | numbers of the picture: how much bigger things get, how wide, middle, nearest and farthest
+1F4454 4 | how wide the scene is drawn: 1 for 4:3, 0.75 for 16:9
+1F4458 4 | keeps things from looking too wide (0.467)
+1F4480 40 | matrix from the view to the picture
+1F4500 20 | up direction and view direction of the camera
+1F4520 10 | place of the camera
+1F4530 10 | place it looks at
+1F4540 10 | up direction that a camera script wants
+1F4550 40 | matrix from the stage to the view
+1F4590 30 | both matrices in one (the part that is kept)
+1F45C0 80 | the four lines of a saved view, for scripts
+1F4650 40 | directions of the lights, 0x10 bytes each: three normal ones and more for light close to a fighter
+1F46A0 30 | colours of the three lights
+1F46D0 30 | light that comes from everywhere, and two more colours
+1F4700 60 | what a fighter's place takes away from the lights
+1F4760 80 | the directions and colours as they go to the 3D part
+1F47E0 30 | matrix for shining
+1F4810 10 | direction of light for things drawn by themselves
+1F4820 10 | fog: how fast it gets thicker, where it begins, thinnest and thickest
+1F4830 4 | colour of the fog
+1F4840 330 | both pictures as the graphics chip wants them: what is shown, where it is drawn (0x1F4850 and 0x1F4878 show, 0x1F48A0 and 0x1F4A10 draw)
+
+# --- the makers' settings. Their hidden menus change them
+1F4B70 2 | DEBUG, 0 to 99. Not 0: their test keys and prints work
+1F4B72 1 | SYS MODE of the start menu: which screen comes next, same numbers as 0x1F4218
+1F4B73 1 | SUB MODE of the start menu: which viewer, same numbers as 0x1F4219
+1F4B74 4 | what is drawn: fighters, field, gauge, effect, letters, shadow. 0x20: the shapes are shown
+1F4B78 4 | only saved and loaded, nothing asks for it
+1F4B7C 2 | 1PMESS: which numbers of fighter 1 are printed (0 none, 1 GAME, 2 POS, 3 PAD, 4 MOVE, 5 SPATK, 6 COMBO, 7 FLAG, 8 ACT, 9 ATK, 10 LIFE, 11 HIT, 12 CPU, 13 MOT, 14 ATK2)
+1F4B7E 2 | 2PMESS: the same for fighter 2
+1F4B80 2 | 1PTOUCH: which shapes of fighter 1 are shown: 1 (A) hit balls, 2 (D) body for hits, 4 (B) body for pushing
+1F4B82 2 | 2PTOUCH: the same for fighter 2
+1F4B84 2 | 1PMODE of a test fight, number in the table 0x1F5D20
+1F4B86 2 | 2PMODE
+1F4B88 2 | STAGE of a test fight
+1F4B8A 2 | DIFFIC: strength of the computer in a test fight
+1F4B8C 8 | fighter 1 of a test fight: TYPE (fighter), BODY (costume), LIFE in percent, CPU (0 a person)
+1F4B94 8 | fighter 2, the same
+1F4B9C A | choice in the viewers' menu: CLASS, TYPE, BODY, NO, MTYPE
+1F4BA6 2 | ESCAPE KEY: how many pictures may pass since the last try to escape (13)
+1F4BA8 2 | ESCAPE TIME: how early an escape works before the attack arrives (10)
+1F4BAA 2 | ESCAPE AUTO: for how long nothing can hit after an escape (12)
+1F4BAC 2 | ESCAPE CANCEL: from when on something else can follow an escape (8)
+1F4BAE 2 | HYPER CANCEL: picture at which a form with the mark NDMGCAN or SDMGCAN breaks out of being hit (10)
+
+# --- options of the player
+1F4BB0 4 | last name of the ranking
+1F4BB4 2 | difficulty
+1F4BB6 2 | stereo
+1F4BB8 2 | volume
+1F4BBA 2 | volume of the effects
+1F4BBC 2 | volume of the music
+1F4BC8 4 | 1: the makers' keys for the pause work
+1F4BCC 2 | 1: saves by itself
+1F4BD0 4 | fighters that won the arcade mode, one bit each
+1F4BD4 4 | new fighters: 1 Kohryu, 2 Uranus
+1F4BD8 4 | only menu scripts ask for it: more marks of what was reached?
+1F4BDC 4 | copy of the unlocked extra modes for saving
+1F4BE0 2 | attack level: how much life both have
+1F4BE2 2 | rounds to win
+1F4BE4 2 | time limit
+1F4BE6 2 | sound in the fight
+1F4BE8 2 | walls
+1F4BEA 2 | blood
+1F4BEC 8 | mode of the four players
+1F4BF6 2 | vibration
+
+# --- makers' text
+1F4C00 4 | how text is sent: at once or with the picture
+1F4C04 4 | size of the memory for one text
+1F4C0A 2 | left side, a new line begins here
+1F4C0C 4 | width and height of one letter
+1F4C10 4 | colour
+1F4C14 4 | place of the next letter
+1F4C18 4 | which of the two text lists is used
+1F4C1C 8 | the two text lists
+1F4C24 4 | the text list of now
+1F4C28 4 | way to the drawing part
+
+# --- controllers, 0x40 bytes each. See "A controller"
+1F4C30 40 | controller 1
+1F4C70 40 | controller 2
+1F4CB0 80 | controllers 3 and 4, never used: -1
+1F4D30 40 | all controllers together
+
+# --- the pen for flat pictures
+1F4D70 4 | the pen is ready
+1F4D74 4 | list it writes into
+1F4D78 8 | place of the next picture
+1F4D80 8 | moves everything that is drawn
+1F4D88 8 | width and height
+1F4D90 40 | corners in the scene, 0x10 bytes each
+1F4DD0 8 | value that is given with every corner (1.0)
+1F4DD8 10 | colours of the corners
+1F4DE8 4 | left and right, up and down exchanged
+1F4DEC 4 | how deep in the picture
+1F4DF0 8 | middle for turning
+1F4DF8 10 | which part of the picture file: x, y, width, height
+1F4E08 4 | see-through edges on or off?
+1F4E10 8 | how it is mixed with what is behind
+1F4E18 4 | angle
+1F4E1C 4 | the picture itself (its entry in the picture file)
+1F4E20 4 | colours for four corners
+1F4E24 50 | a picture entry made by hand, for letters
+
+# --- memory, tasks
+1F4E78 18 | the memory store of the game: where it begins, how big, first and last piece
+1F4E90 280 | the 32 rows of tasks, 0x14 bytes each
+1F5110 40 | end of the last row
+
+# --- the order of the opponents
+1F5150 20 | the stages, shuffled
+1F5170 18 | the fighters, shuffled
+1F5188 100 | strength of each opponent, 0x20 bytes for each difficulty, times 16
+
+# --- the match. 0x12AC2C sets everything back
+1F5288 4 | bits: 1 START does nothing, 2 a player who joins has to wait, 4 or 8 joining is allowed, 0x20 pause is allowed, 0x40 goes on to the next step, 0x80 the script of the fight was started. Scripts change it too
+1F528C 4 | last thing the match told its tasks: 0 set back, 3 next step, 4 back to the title, 5 hide the texts
+1F5290 2 | never used
+1F5292 2 | what is going on: 1 continue?, 2 game over, 3 fight, 4 and 6 select screen, 7 ending
+1F5294 2 | kind of game: 1 title and demo, 2 arcade, 3 versus, 4 practice, 5 survival, 6 CPU battle
+1F5296 2 | what is on the screen: 1 logo, 2 title, 3 demo, 4 game, 5 ranking, 7 movie
+1F5298 4 | how many people are playing
+1F529C 4 | pictures played in this game
+1F52A0 4 | pictures since the last step
+1F52A4 8 | never used
+1F52AC 2 | control of the opponent: 0x10 and up is the computer
+1F52AE 2 | fighter of the opponent
+1F52B0 2 | his costume
+1F52B2 2 | his mode, number in the table 0x1F5D20
+1F52B4 2 | life in percent
+1F52B6 2 | how many fights the arcade mode has (9)
+1F52B8 2 | stage
+1F52BA 2 | number of the fight, from 0
+1F52BC 2 | never used
+1F52BE 2 | strength of the computer, 0 to 255
+1F52C0 2 | how many players there can be (4)
+1F52C2 2 | rounds to win
+1F52C4 2 | time limit: 0 20 seconds, 1 40, 2 60, 3 90, 4 none, 5 1 second
+1F52C6 2 | sound in the fight, as in the options
+1F52C8 2 | walls, as in the options
+1F52CA 2 | blood, as in the options
+1F52CC 4 | 4: that was the last fight
+1F52D0 4 | the fight of now in the list below
+1F52D4 C0 | the list of fights, 0xC bytes each: marks, stage, fighter, strength
+1F5394 58 | player 1
+1F53EC 58 | player 2
+1F5444 B0 | players 3 and 4, never used
+1F54F4 4 | the round, see "The round"
+1F54F8 4 | fighter 1
+1F54FC 4 | fighter 2
+1F5500 8 | fighters 3 and 4, never used
+1F5508 4 | bits. 4: menu pictures are not drawn
+1F550C 8 | set back, never read
+1F5514 4 | step of story and ending
+1F5518 4 | Kohryu was just found
+1F551C 4 | Uranus was just found
+
+# --- what goes onto the memory card, 0x710 bytes
+1F5578 20 | mark and version
+1F5598 4 | something has changed, saving is worth it
+1F559C 40 | copy of the makers' settings
+1F55DC 4C | copy of the options
+1F5628 118 | ranking arcade
+1F5740 118 | ranking versus
+1F5858 118 | ranking survival
+1F5970 294 | records of the fighters, 0x2C bytes each
+1F5C24 4 | pictures since the game was switched on
+1F5C28 4 | pictures played
+1F5C2C C | arcade games with 1 coin, 2 to 5, 6 and more
+1F5C38 4 | how often arcade was finished
+1F5C3C 4 | time of all these together
+1F5C40 4 | coins of all these together
+1F5C44 4 | set back, never used
+1F5C48 20 | button settings, 0x10 bytes for each player
+
+# --- fixed tables for fighters
+1F5D20 20 | the modes: what a number of the options means at fighter +0x124
+1F5D40 140 | voices of the fighters: for being hit, beating somebody, changing form. 2 bytes for each fighter
+1F5E80 300 | names of the marks of a fighter, 32 for each of +0x128, +0x12C, +0x130, +0x134, +0x138, +0x13C
+1F6180 30 | normal button settings
+1F61B0 20 | trail behind arms and legs: first and last bone
+1F63B0 40 | bones of the trail
+1F63F0 40 | colours of the trail for each fighter
+1F6430 70 | practice menu: its texts
+1F64A0 120 | script: which function does which group of commands
+1F65C0 88 | computer opponent: which buttons it presses for which attack
+1F6648 F0 | computer opponent: how far, how fast and how often it does something, by strength. See "The computer opponent"
+1F6CD0 10 | order x y z for a turning
+
+# --- models and motions
+1F6CE0 4 | how many models are there
+1F6CE4 C | list of all models: end, last, first
+1F6CF0 10 | blending of motions: normal place
+1F6D00 50 | normal pose of a bone, and tables for motions of one side of the body
+1F6D50 58 | bones that change places when a motion is turned around
+1F6DB0 80 | names of the bits of a motion
+1F6F40 20 | drawing command for see-through models
+1F6F60 40 | makers' test of lines
+1F6FA0 10 | wind: direction and strength
+1F6FB0 3E0 | cloth: fixed axes and the bones of each fighter
+1F7390 100 | cloth: list of what pushes it
+1F7510 40 | effects: which function does which group
+1F7550 A0 | effects: one of each kind that is there only once
+1F75F0 40 | effects: colours
+
+# --- menus
+1F7630 88 | button settings: names of the actions and buttons
+1F76B8 B0 | order of the letters
+1F7768 280 | how wide each letter is
+1F79E8 180 | widths of the second set of letters
+1F7B68 10 | normal colour of a text
+1F7B90 20 | VS screen: its picture, moved and stretched
+1F8310 80 | ranking: where the faces are in the picture
+1F8680 60 | name entry: the 46 letters
+1F86E0 40 | name entry: places
+1F8A38 40 | company logo: which picture when
+1F8A78 10 | simple select screen: order of the fighters
+1F8DE0 40 | short names of the fighters for the names of files
+1F8E20 30 | names of the costumes for the makers' menu
+1F8E50 20 | names of the modes for the makers' menu
+1F8FA0 B0 | picture of the memory card: background and light
+
+# --- rankings and forbidden names
+1FE090 28 | first ranking: wins
+1FE0B8 50 | first ranking: fighters
+1FE108 50 | first ranking: times
+1FE158 58 | names that nobody may enter
+1FE8A0 18 | makers' prints: a function for each word of marks
+1FE960 40 | makers' prints: a function for each setting of MESS
+
+# --- numbers that make a fight feel the way it does
+20BFAC 4 | a hit from the side turns him by this
+20BFB0 4 | wall: how weight and speed make the push
+20BFB4 4 | wall: how much of his speed stays
+20BFB8 4 | wall: the same going up
+20BFBC 8 | the same outside the ring
+20BFC8 4 | extra mode high speed: damage is multiplied by this (0.6)
+20BFDC 1C | camera of the fight: how fast it follows, how much both have to be inside the picture
+20C214 18 | cloth: how much it swings
+20C104 C | normal light
+
+# --- changing values behind the constants
+20C400 C | way to the 3D part: busy, waits, how many pieces
+20C40C 8 | way to the drawing part: how many wait
+20C414 4 | how see-through the models are, 128 is not at all
+20C418 8 | numbers that the console gave to the two "sending is done" functions
+20C424 4 | memory for the colours of the simple letters
+20C428 8 | the two files of letters, small and big
+20C430 4 | store for letters that were loaded
+20C450 4 | number of the next picture the makers save (scr000)
+20C474 4 | vibration: 1 on, 2 off for now
+20C4D4 4 | table of the sine, 0x4000 numbers, cosine begins 0x1000 further
+20C4D8 4 | table of angles
+20C4DC 4 | table for turning two sides into an angle
+20C534 4 | the rows of tasks are set up
+20CC14 4 | he asked for an escape in this picture
+20CDE8 8 | scripts: place of the extra file that is read, and a mark for a menu
+20CF00 4 | makers' print of the computer opponent: which page
+20D2F8 4 | which part of the video memory a new model gets for its pictures
+20D48C 4 | makers' recorder for buttons: time
+20D4EC 8 | makers' test of lines: time, colour
+20D5D4 4 | cloth: fighter that is worked on now
+20D5D8 4 | cloth: height of the floor below him
+20D5DC 4 | cloth: 1 does not push others, 2 hangs straight down
+20D5F0 4 | extra mode that is played
+20D5F4 4 | extra modes that were unlocked, see "Extra modes"
+20D6A8 8 | which ranking is shown, and the one after it
+20D758 4 | empty text "   "
+20D76C 8 | company logo: its model; makers' select screen: its answer
+20DCC8 4 | sounds waiting in the row (up to 64)
+20DCCC 4 | set of sounds that plays as music
+20DCD0 4 | free place in the memory of the sound chip
+20DD90 C | memory card: done, was formatted, saves by itself
+20DF00 4 | place of the fast small memory, 0x70000000
+20DF04 8 | model that is being made ready: normal, body
+20DF0C 4 | where files come from: 0 the makers' computer, 1 the disc
+20DF10 4 | first place of the big file on the disc
+20DF18 8 | disc: ready, waits, function that is called while waiting
+20DF28 4 | how many tasks said "this message was for me"
+20DF2C 8 | rankings: how many places (10), first one that is shown
+
+# --- a fighter's next move, worked out new for every fighter in every picture
+20DF50 4 | the animation he will do next
+20DF54 4 | number of the throw
+20DF58 4 | his held directions
+20DF5C 4 | his held buttons
+20DF60 10 | his just pressed, just now, and held long enough buttons
+20DF70 8 | replay: memory for the buttons of both
+20DF78 4 | practice menu: open select screen
+20DF7C 4 | scripts: start of a time measuring
+20DFC4 4 | effects: counts the pieces of one effect
+20DFC8 4 | the letters for menus
+20DFCC 4 | VS screen: its loading picture
+20DFD0 C | ranking: table that is shown, its task, blinking
+20DFE0 10 | name entry: result, fighter, letters
+20DFF0 4 | name entry: is done
+20DFF4 4 | loading screen: its task
+20DFF8 4 | company logo: time
+20E000 4 | sound: 1 ready, 4 music on, 0x20 effects on
+20E004 8 | memory card: which slot
+20E010 4 | memory card: function that is called while waiting
+20E01C 8 | memory card: where its message is written
+20E024 4 | sound: the thread that plays
+20E080 460 | lists that wait to be sent, for the 3D part and for the drawing part (0x20E480)
+
+# --- files, replay
+20E4E0 8 | table of files: does it exist, how many, how many fit
+20E4E8 4 | the table, 0xC bytes for each file
+20E4EC C | names of the files: size, beginning, end
+20E500 20 | what a controller has answered
+20EA40 1B8 | makers' print ATK2: frame data of the last attacks
+20EBF8 370 | replay: the 5 copies: picture, buttons, memory
+20EF68 30 | replay: state, when it plays, pictures so far, how many are kept
+20EF98 4 | replay: the round it belongs to
+20EFA0 80 | texts that a menu script puts together
+20F0C0 128 | rows of the unlocked modes in a menu
+20F278 4 | models loaded, room for models
+20F27C 4 | table of loaded models, 0x5C bytes each
+20F280 C | its list: end, last, first
+20F290 4 | motions loaded, room for motions
+20F294 4 | table of loaded motions, 0x24 bytes each
+20F298 C | its list: end, last, first
+210540 80 | the wind of both fighters, four each
+2105C0 100 | trail behind arms and legs: tables
+2106C0 40 | button settings that are being changed
+210700 A0 | letters for menus: loaded sets
+210DC0 40 | name entry: text of the time
+210E00 180 | texts "... HAS BEEN UNLOCKED"
+210F84 40 | makers' select screen: cursors and choices
+210FC4 400 | row of sounds, 0x10 bytes each
+2113C8 30 | sound: name of a file
+2113F8 40 | memory card: name of a file
+211818 1C | memory card: the three little pictures and their sizes
+212840 38 | sound: command that is sent
+2128E8 180 | sound: list of files that are open
+212A68 4 | sound: which parts answer by themselves
+212A70 1C | sound: functions that are called then

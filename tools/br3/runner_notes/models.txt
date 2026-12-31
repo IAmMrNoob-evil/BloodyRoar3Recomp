@@ -1,0 +1,93 @@
+# Part 22: 3D models, their bones and the list of loaded models
+
+= 0x16DAF8 | Coordinates: prints a list of them
+Older way of the makers to keep places. Nothing calls it directly.
+= 0x16DBF8 | Coordinates: works them out
+Nothing calls it directly.
+= 0x16DF58 | Model: makes one from loaded data
+A model: +0x10 the loaded data, +0x14 the pose (0xB0 bytes for each bone: matrix, place, size, direction), +0x18 hair and cloth (0x70 for each bone), +0x1C finished matrices (0x40 for each bone), +0x20 those of the last picture, +0x24 an extra matrix over everything, +0x30 and +0x70 turning and place of the whole model.
+The second value says whether it gets hair and cloth.
+= 0x16E0A0 | Model: makes one that remembers its last picture
+= 0x16E1F0 | Model: remembers its bones
+= 0x16E24C | Model: gives it back
+= 0x16E2A0 | Model: takes the pose of another one
+= 0x16E40C | Model: number of the bone with this name number
+Every model names its bones by the same numbers, so motions fit several models. Gives -1 if there is no such bone.
+= 0x16E44C | Model: number of the drawn part on the bone with this name number
+= 0x16E4B0 | Models: empties the list of all
+= 0x16E510 | Models: puts one into the list
+= 0x16E54C | Models: takes one out of the list
+= 0x16E574 | Models: how many there are
+= 0x16E580 | Models: gives the one with this number
+= 0x16E5E0 | Models: prints the list
+= 0x16E6FC | Model: first values
+= 0x16E778 | Matrix: turns around the first axis (models)
+= 0x16E7FC | Matrix: turns around the second axis (models)
+= 0x16E888 | Matrix: tilts by a direction
+= 0x16E968 | Matrix: times a size
+= 0x16E9C4 | Matrix: turns around the axis along the bone
+= 0x16EA48 | Matrix: from a direction with roll
+The shortest way from upright to that direction, then the roll. Every bone is turned this way.
+= 0x16EB68 | Model: works out all bones
+From the pose of each bone, beginning with the first. Parts that lie between two or three bones are blended at the end.
+= 0x16F2C4 | Matrix: two after each other
+= 0x16F314 | Turning: how alike two are
+= 0x16F33C | Turning: one between two
+= 0x16F4D8 | Turning: into a matrix
+= 0x16F5E4 | Turning: from a matrix
+= 0x16F7F4 | Model: works out all bones, but leaves the matrices of the poses
+For poses that were set directly.
+= 0x16FC88 | Model: takes the finished bones of another one
+The bones are found by their name numbers, so the models may differ.
+= 0x1701AC | Model: works out only the first bone
+= 0x1702BC | Model: turns it to a direction
+= 0x1703A0 | Model: turns it further
+= 0x170454 | Model: puts it to a place
+= 0x1704C4 | Model: moves it
+= 0x1704F4 | Model: gives its direction
+= 0x170540 | Model: gives its place
+= 0x170594 | Models: works out and draws all
+Only those with their switch on. The makers' settings can also draw the bones as lines.
+= 0x170688 | Model: draws it
+Data that was prepared goes to the console's 3D part as it is, other data is put together first.
+= 0x1707BC | Model: which parts can be seen
+With 0 it marks parts that have to be cut at the edge, with 1 it also hides parts outside of the picture, with 2 and 3 it exchanges shown and hidden parts.
+= 0x170880 | Model: draws it flat on the floor, as a shadow
+= 0x170924 | Model: draws its bones as lines
+= 0x170C80 | Model: draws the box around one part
+= 0x172260 | Model data: gets the list ready
+= 0x1722DC | Model data: gives the list back
+= 0x172328 | Model data: gives everything back
+= 0x1723B4 | Model data: gives all with a certain mark back
+= 0x172488 | Model data: gives one back
+= 0x172604 | Model data: makes copies of one
+Every copy can be moved on its own. Effects need that.
+= 0x17290C | Model data: finds a copy that is free
+= 0x17298C | Model data: loads a model from the disc
+NAME.ttm is the model, NAME.ti its pictures. If it is loaded already, that one is given. The marks also say where in the video memory the pictures go.
+= 0x172B44 | Model data: prepares a loaded model
+= 0x172C08 | Model data: puts one into the list
+= 0x172CE4 | Model data: makes a box
+= 0x172D54 | Model data: makes a floor of squares in two colours
+= 0x172DC4 | Model data: makes a ball
+= 0x172E34 | Model data: makes a cylinder
+= 0x172EA4 | Model data: makes a cone
+= 0x172F14 | Model data: finds one by its name
+= 0x172F98 | Model data: size of the file NAME.ttm, if it is not loaded yet
+= 0x172FE8 | Model data: size of the file NAME.ti, if it is not loaded yet
+= 0x17304C | Model data: copies a name
+Only the last 15 letters count.
+= 0x1730A0 | Model data: compares a name
+= 0x1730F4 | Model data: prints the list
+= 0x17323C | Model data: prints how many there are
+= 0x173270 | Model data: builds the box
+= 0x1738D0 | Model data: builds the floor of squares
+= 0x173FD0 | Model data: builds the ball
+The formula for each point is at 0x1745F4.
+= 0x173FF0 | Model data: builds the cylinder
+The formula for each point is at 0x17470C.
+= 0x174010 | Model data: builds the cone
+The formula for each point is at 0x1747C8.
+= 0x174030 | Model data: builds a surface from a formula
+= 0x1743B4 | Direction: makes it 1 long and gives the old length
+= 0x17446C | Model data: works out where a surface faces

@@ -1,0 +1,12 @@
+A file in here takes the place of the game's file with the same path. For example:
+
+    files/chr/yug/0100.ti      the pictures on Yugo's second outfit
+    files/chr/yug/0000.seq     his moves
+    files/se/chr/yug00.wfp     his sounds
+
+To get the game's files to start from, open a terminal in the folder of the recomp and run
+
+    python tools/br3/unpack.py game/IMAGE00.DAT -o game/unpacked
+
+They are in game/unpacked then. Files that end in .txt, like this one, are ignored.
+Do not give files of the game to others, also not changed ones.

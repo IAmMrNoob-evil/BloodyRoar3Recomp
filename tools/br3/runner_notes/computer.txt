@@ -1,0 +1,61 @@
+# Part 12: the computer opponent
+
+= 0x160098 | Computer opponent: its script commands
+Group 0x2C. What the computer does is written in scripts (chr/.../seq), not in the program: this only has the words for them.
+The answer of a question is at +0x54 of the script. "Strength" is the strength of the computer, 0 to 255 (0x1F54F4, then +0x1C).
+Jumps 0x00 to 0x04: by yes or no, by less/equal/more, by chance, by strength, by chance that changes with the strength. 0x08 to 0x0C: the same, but comes back.
+Buttons 0x20 to 0x27: hold them for a time, guard, hold them for a random time, set, take away, add, keep only these, try an escape.
+Waiting 0x30 to 0x35: a time, a random time (longer or shorter by strength), until somebody in the air is at some height.
+Waiting for himself 0x40 to 0x49 and for the opponent 0x50 to 0x59: until the attack hits, is over, he lands, and so on.
+Questions about himself 0x80 to 0x9C and about the opponent 0xA0 to 0xBC: is he in the air, does he attack, what form, is the gauge full, and so on.
+Questions 0xC0 distance, 0xC3 strength, 0xC4 height, 0xD0 and 0xD8 hits in a row, 0xD1 and 0xD9 beast gauge in percent, 0xD2 and 0xDA number of the attack.
+0xE0 acts by itself (0x162118), 0xE3 loads the table of the fighter (chr/.../tbl00.bin), 0xE4 to 0xEA recorded buttons, 0xEC copies the opponent,
+0xF0 acts by itself while a script plays (0x165B48).
+= 0x161DF4 | Computer opponent: empties its data
+= 0x161E6C | Computer opponent: takes the tables for all fighters
+Used when a fighter has no table of its own. The chances are 0 to 255, one for each of 16 steps of strength:
+0x1F6698 notices an attack, 0x1F66A8 guards, 0x1F66B8 uses the strong guard against guard breakers, 0x1F66C8 falls well,
+0x1F66D8 and 0x1F66E8 escapes, 0x1F66F8 gets out of staggering, 0x1F6708 gets out of throws, 0x1F6718 attacks after falling well.
+0x1F6658 how long it waits before it acts: 25 to 60 pictures for the weakest, 1 to 3 for the strongest.
+0x1F6648 distances: short up to 150, middle up to 250, long up to 350.
+= 0x161F00 | Computer opponent: chance to do something
+Second parameter: 1 react, 2 guard, 4 strong guard, 8 fall well, 0x10 and 0x20 escape, 0x40 staggering, 0x80 throw, 0x100 attack after falling well.
+Takes the table and the step strength / 16. The makers could switch each one to always or never.
+= 0x162118 | Computer opponent: acts by itself
+Looks at both fighters every picture and sets the buttons at +0x14. State at +4 (names of the makers):
+0 WAIT_I begins to wait, 1 WAIT, 2 NOACTI does nothing, 3 GUARD, 4 and 5 ACTI starts a script, 6 DOWN lies, 7 YORO staggers, 8 FLOAT flies.
+Which script is at +0x1C (situation) and +0x1E (distance: 0 short, 1 middle, 2 long, 3 over). Situations: 0 was hit, 1 opponent is behind, 2 opponent is
+to the side, 3 waited long enough, 4 opponent attacks, 5 opponent cannot act, 6 and up what the opponent does (DASH, JUMP, GUARD, GETUP and so on).
+Getting out of a throw is punch and kick together, with the chance from the table.
+= 0x16367C | Computer opponent: shows what it thinks
+Prints distances, chances, state and situation. Yellow is the step of strength that counts now. Can also forbid it to guard.
+= 0x1643A4 | Computer table editor: its lines
+CPU SEQ TBL EDIT, a tool of the makers.
+= 0x1653C0 | Computer table editor: runs it
+Saved to the PC of the makers (host0:), which does not work in the finished game.
+= 0x165B48 | Computer opponent: acts by itself while a script plays
+The script allows each thing with a flag: 0x04000000 get out of throws, 0x02000000 change into the beast when the gauge is full,
+0x01000000 punch into an attack, 0x38000000 catch himself after this many hits, 0x00800000 get out of staggering. It always guards.
+= 0x17C46C | Recorded buttons: menu of the makers
+PAD SAVE and PAD REPLAY, used by a test program.
+= 0x17C89C | Recorded buttons: empties the data
+= 0x17C8BC | Recorded buttons: gets ready to record
+Flag 1: when it is full it begins again from the start. Each entry is 2 bytes: buttons, and for how many pictures.
+= 0x17C930 | Recorded buttons: takes a recording to play
+The files chr/.../padNN.bin.
+= 0x17C958 | Recorded buttons: packs the buttons into 8 bits
+= 0x17C9C8 | Recorded buttons: unpacks them
+= 0x17CA38 | Recorded buttons: records one picture
+= 0x17CC20 | Recorded buttons: ends the recording
+= 0x17CD70 | Recorded buttons: how full or how far, in percent
+= 0x17CDD0 | Recorded buttons: plays one picture
+Result 0xFFFF: at the end.
+= 0x17CEE8 | Recorded buttons: reads the next entry for saving
+= 0x17CFA4 | Computer opponent: copies the buttons of a player
+Turns left and right around when both stand the other way.
+= 0x17D070 | Recorded buttons: writes a number into a text
+= 0x17D140 | Recorded buttons: no file is open
+= 0x17D188 | Recorded buttons: opens files on the PC of the makers
+= 0x17D4C4 | Recorded buttons: saves one entry
+As number and as line for a script, like seq_padn( PadUP | PadPUNCH, 5 ).
+= 0x17D770 | Recorded buttons: closes the files

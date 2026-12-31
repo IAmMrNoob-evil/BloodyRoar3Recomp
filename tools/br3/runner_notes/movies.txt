@@ -1,0 +1,139 @@
+# Part 29: playing the movies
+# Four places work together: the disc row (0x1C9ECC reads), the picture row for the film chip, 5 finished pictures (0x1F9050) and the sound (0x1F9188).
+
+= 0x1C9BCC | Movie: gets its memory
+About 13 MB, so a movie only fits between two parts of the game. Stops the music.
+= 0x1C9CDC | Movie: gives its memory back
+= 0x1C9D8C | Movie: plays one
+Name, again and again (0 or 1), and how it can be left: 0 cross, start holds it. 1 nearly any button. 2 what 0x12C290 says. 3 not at all. 4 start or cross.
+Gives 1 if somebody left it. In the game: HUDSONCI, ACT and BR at the start, END at the end.
+= 0x1C9E64 | Movie: plays it once
+= 0x1C9ECC | Movie: the main turn
+Reads from the disc, takes pictures and sound apart, looks at the controllers. Holds the movie if the disc is taken out.
+= 0x1CA370 | Movie: lets the next thread run
+= 0x1CA38C | Movie: is enough sound there to begin?
+= 0x1CA3BC | Movie: opens everything
+Two threads: one that makes the pictures, one that does nothing and fills the time.
+= 0x1CA5CC | Movie: closes everything
+= 0x1CA66C | Movie: thread that fills the time
+= 0x1CA688 | Movie: prints an error
+= 0x1CA6AC | Movie: sends sound
+= 0x1CA6D0 | Movie: a piece with pictures came
+= 0x1CA7F0 | Movie: a piece with sound came
+= 0x1CA8D4 | Movie: copies out of one ring into another
+= 0x1CAA08 | Movie, disc row: empties it
+= 0x1CAA20 | Movie, disc row: empty
+= 0x1CAA28 | Movie, disc row: where new data goes and how much fits
+= 0x1CAA58 | Movie, disc row: new data came
+= 0x1CAA9C | Movie, disc row: what can be read
+= 0x1CAAE8 | Movie, disc row: data was used
+= 0x1CAB10 | Movie sound: gets it ready
+= 0x1CABA0 | Movie sound: stops
+= 0x1CABF8 | Movie sound: empty
+= 0x1CAC00 | Movie sound: where new data goes and how much fits
+= 0x1CACAC | Movie sound: new data came
+The first 40 bytes say what kind of sound it is.
+= 0x1CADCC | Movie sound: is there enough to begin?
+= 0x1CADE0 | Movie sound: begins
+= 0x1CAE40 | Movie sound: sends more to the second processor
+= 0x1CAFFC | Movie sound: where there is room on the second processor
+= 0x1CB0A4 | Movie sound: copies out of one ring into another
+= 0x1CB1EC | Movie sound: copies to the second processor and waits
+= 0x1CB25C | Movie sound: holds
+= 0x1CB298 | Movie sound: goes on
+= 0x1CB2D8 | Movie, picture row: number of the piece for a place
+= 0x1CB318 | Film chip: sets the way out of it
+= 0x1CB384 | Film chip: sets the way into it
+= 0x1CB3F4 | Film chip: writes one command for the way into it
+= 0x1CB418 | Movie, picture row: gets it ready
+= 0x1CB490 | Movie, picture row: empties it
+= 0x1CB5F4 | Movie, picture row: where new data goes and how much fits
+= 0x1CB6E8 | Movie, picture row: new data came
+= 0x1CB73C | Movie, picture row: gives whole pieces to the film chip
+= 0x1CB958 | Film chip: holds it and remembers where it was
+= 0x1CBA4C | Film chip: goes on where it was
+= 0x1CBD70 | Movie, picture row: ends
+= 0x1CBDC8 | Movie, picture row: does the film chip work?
+= 0x1CBE08 | Movie, picture row: how much is in it
+= 0x1CBE54 | Movie, picture row: fills the last piece up
+= 0x1CBEA8 | Movie, times: finds the time that belongs to a place
+= 0x1CC004 | Movie, times: remembers when a picture has to be shown
+= 0x1CC118 | Movie, times: gives the time of the next picture
+= 0x1CC2C0 | Movie pictures: gets them ready
+= 0x1CC3C0 | Movie pictures: sets which ones are made
+= 0x1CC3DC | Movie pictures: which function gets a kind of data
+= 0x1CC3FC | Movie pictures: where new data goes
+= 0x1CC418 | Movie pictures: new data came
+= 0x1CC434 | Movie pictures: state back to the start
+= 0x1CC43C | Movie pictures: ends
+= 0x1CC470 | Movie pictures: asks to stop
+= 0x1CC47C | Movie pictures: the state
+0 runs, 1 shall stop, 2 the end of the data was reached, 3 has stopped.
+= 0x1CC484 | Movie pictures: sets the state
+= 0x1CC490 | Movie pictures: remembers a time
+= 0x1CC4CC | Movie pictures: how much data waits
+= 0x1CC4E8 | Movie pictures: how much more fits
+= 0x1CC51C | Movie pictures: marks the end of the data
+= 0x1CC5F4 | Movie pictures: is everything used up?
+= 0x1CC63C | Movie pictures: the thread that makes them
+= 0x1CC698 | Movie pictures: makes one after the other
+Every picture is cut into two halves for the TV and put into the middle of the screen.
+= 0x1CC8B8 | Movie pictures: an error, prints it
+= 0x1CC8E0 | Movie pictures: more data is wanted
+= 0x1CC90C | Movie pictures: the film chip has to be held
+= 0x1CC930 | Movie pictures: the film chip can go on
+= 0x1CC954 | Movie pictures: a time is wanted
+= 0x1CC998 | Movie pictures: copies out of one ring into another
+= 0x1CCAC8 | Movie, finished pictures: gets the row ready
+= 0x1CCB14 | Movie, finished pictures: empty
+= 0x1CCB1C | Movie, finished pictures: empties the row
+= 0x1CCB2C | Movie, finished pictures: is the row full?
+= 0x1CCB40 | Movie, finished pictures: one more is done
+= 0x1CCBBC | Movie, finished pictures: where the next one goes
+= 0x1CCC00 | Movie, finished pictures: is the row empty?
+= 0x1CCC0C | Movie, finished pictures: gives the oldest one
+= 0x1CCC70 | Movie, finished pictures: takes the oldest one out
+= 0x1CCC90 | Movie screen: gets it ready
+= 0x1CCECC | Movie screen: ends
+= 0x1CCF8C | Movie screen: writes the list that loads and shows a picture
+In squares of 16 by 16.
+= 0x1CD400 | Movie screen: exchanges the two pictures
+= 0x1CD448 | Movie screen: fills it with one colour
+= 0x1CD548 | Drawing command: rectangle with picture
+= 0x1CD604 | Drawing command: rectangle with one colour
+= 0x1CD6B4 | Drawing command: head for a transfer
+= 0x1CD708 | Drawing command: head for the graphics chip
+= 0x1CD75C | Drawing command: any setting
+= 0x1CD78C | Drawing command: forgets kept picture parts (TEXFLUSH)
+= 0x1CD7AC | Drawing command: smooth or hard pixels (TEX1)
+= 0x1CD814 | Drawing command: which picture (TEX0)
+= 0x1CD8B4 | Drawing command: which shape (PRIM)
+= 0x1CD938 | Drawing command: place in the picture (UV)
+= 0x1CD968 | Drawing command: colour (RGBAQ)
+= 0x1CD9B8 | Drawing command: place on the screen (XYZ2)
+= 0x1CD9F0 | Drawing command: where it draws to (FRAME)
+= 0x1CDA34 | Drawing command: tests (TEST)
+= 0x1CDAAC | Drawing command: which part of the screen (SCISSOR)
+= 0x1CDAEC | Drawing command: shift of all places (XYOFFSET)
+= 0x1CDB18 | Drawing command: where the settings of a shape come from (PRMODECONT)
+= 0x1CDB3C | Drawing command: settings of a shape (PRMODE)
+Nothing calls it directly.
+= 0x1CDBB4 | Drawing command: pictures again and again or only once (CLAMP)
+= 0x1CDC10 | Drawing command: loading, where to (BITBLTBUF)
+= 0x1CDC40 | Drawing command: loading, place (TRXPOS)
+= 0x1CDC70 | Drawing command: loading, size (TRXREG)
+= 0x1CDC9C | Drawing command: loading, go (TRXDIR)
+= 0x1CDCC0 | Movie screen: sends a list
+= 0x1CDCFC | Movie screen: the TV begins a new picture
+Shows the next finished one. Each one has two halves, so it takes two turns of the TV.
+= 0x1CDE24 | Movie screen: a list was sent
+= 0x1CDE60 | Movie screen: begins showing
+= 0x1CDE9C | Movie screen: stops showing
+= 0x1CDEA8 | Movie file: opens it
+From the disc (cdrom0:) or the makers' PC (host0:).
+= 0x1CE1AC | Movie file: closes it
+= 0x1CE1FC | Movie file: reads on
+= 0x1CE290 | Movie: loads a program for the second processor
+Nothing calls it directly.
+= 0x1CE300 | Not of the movies: starts the drawing part again (sceGsResetGraph)
+The first function of Sony's libraries. Everything from here on is not the game's own code and has no notes on purpose.

@@ -1,0 +1,49 @@
+# Part 15: stages
+# The stage: +0x58 number of walls, +0x5C walls (0x30 bytes each), +0x70 time until it is worked out again, +0x74 weight the floor has taken,
+# +0x80 height of the floor, +0xD0 eight lights (0x40 bytes each).
+
+= 0x143260 | Stage: a wall breaks, its pieces
+Makes a task that lets them fly, strongest for a hard hit.
+= 0x143988 | Stage: pieces of a wall, their task
+They fall, bounce and roll, for up to 600 pictures.
+= 0x143EF0 | Stage: puts the pieces of the floor back
+= 0x143FA8 | Stage: the floor breaks, its pieces
+= 0x144374 | Stage: pieces of the floor, their task
+First they shake, then they fall (sound 0x408), for up to 480 pictures.
+= 0x1448E4 | Light of the stage: first values
+= 0x1448FC | Light of the stage: gets brighter and darker
+= 0x144A74 | Light of the stage: shines on a fighter
+Colour and direction, weaker with the distance (+0x2C full, +0x3C nothing left).
+= 0x144E9C | Light of the stage: direction for the shadow
+= 0x145014 | Lights of the stage: which ones shine on this fighter
+The nearest of each of the three kinds.
+= 0x145298 | Stage: first values
+= 0x145394 | Stage: gives its models back
+= 0x145498 | Stage: how the walls are
+From the setting for walls: 0, 4 and 5 cannot be broken, 1 normal, 2 break at the first hit, 3 no walls at all.
+= 0x145634 | Stage: something for the floor, number 7
+Message 0x200. Called when a fighter falls or steps hard.
+= 0x145664 | Stage: weight for the floor, number 6
+Message 0x200 with the weight of the fighter.
+= 0x145694 | Stage: shows the right model of a wall
+Whole, cracked (more than half of its life gone) or broken.
+= 0x145984 | Stage: height of the floor
+= 0x145998 | Stage: is there floor below this place?
+Result 1 = no floor, but something of the kind for outside the ring.
+= 0x145AB0 | Stage: a wall is hit
+Kinds: 0 and 1 pushed or thrown against it, 2 hard hit, 3 a hit that also breaks walls that cannot be broken otherwise. Damage at +0xA of the wall, life at +8.
+Sounds: number of the wall, +1 hard, +2 breaks.
+= 0x145E50 | Stage: runs every picture
+Lights, walls, and the floor: when it has taken 2000 of weight it shakes,
+and as soon as both fighters are down on it, it breaks (sound 0x407).
+= 0x146278 | Stage: adds weight to the floor
+At 2000 it cracks (flag 0x20, sound 0x406).
+= 0x1462D8 | Stage: is the floor about to break?
+Until it is broken the fighters forget special attacks and chains.
+= 0x146304 | Stage: makes parts in front of the camera see-through
+Compares where the camera looks with the side a part faces. Flag 4 of a part = is drawn later and see-through.
+Most likely the reason for the grey see-through fence in front of the fighters.
+= 0x146808 | Stage: does the camera look that way?
+= 0x1468FC | Stage: prints the values of a face
+= 0x146930 | Stage: prints the values of a wall
+= 0x146998 | Stage: prints all its values

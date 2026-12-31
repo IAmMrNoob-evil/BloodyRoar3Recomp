@@ -1,0 +1,92 @@
+# Part 16: hit effects, trails and particles
+
+= 0x147678 | Effects: ends all
+Message 0x800 with number 0x1000. All effects listen to message 0x800: the number at 0x1F4220 says which one begins.
+= 0x1476A8 | Effect 0x19: turns back into a human
+= 0x1476E0 | Effect 0x15: a guard breaker against the strong guard
+Only half of the damage gets through.
+= 0x1477F4 | Effects 10 and 0x13: a hit
+With blood switched on and an attack with the trail 2 or 12, number 6 comes instead of 0x13. Also sets a short light at that place.
+= 0x147A24 | Effect 0xB: a guarded hit
+With a short light.
+= 0x147B24 | Effect 0xB: a guarded hit, without light
+= 0x147B80 | Effects: empty
+= 0x1747C8 | Model data: formula for a cone
+Gives the place of each point. Used by 0x174010.
+= 0x174908 | Particles: gets memory
+These functions up to 0x1753FC are a small test, not what the fight uses.
+= 0x1749C4 | Particles: gives the memory back
+= 0x174A10 | Particles: first values of a source
+= 0x174B2C | Particles: gets a source ready
+= 0x174B64 | Particles: a new one
+Place, direction, speed, colour and life, each with some chance.
+= 0x174FFC | Particles: moves one
+They bounce off the floor.
+= 0x1751A4 | Particles: moves all and makes new ones
+= 0x175288 | Particles: draws all as lines
+= 0x1753D0 | Particles: starts the test
+= 0x1753FC | Particles: task of the test
+= 0x175540 | Hair test: starts it
+200 hairs with 18 points each on a ball, moving in the wind. A test of the makers.
+= 0x175B08 | Hair test: its task
+= 0x175CE0 | Hair test: draws them
+= 0x175DF0 | Hair test: moves them
+= 0x18FEA0 | Effect: starts one made of models
+= 0x1901B8 | Effect: starts one made of small pictures
+= 0x1902B0 | Effect: starts one that is there only once
+If the same is already running, that one is given back. List at 0x1F7550, 8 for each kind.
+= 0x1903F0 | Ribbon: starts one
+A band behind something that moves.
+= 0x1904BC | Effect: axes out of one direction
+= 0x19068C | Effect: finds a bone from the list of the fighter
+= 0x190714 | Effect: points of a soft curve
+= 0x190834 | Effect: draws a line through points
+= 0x190AA8 | Effect: its task
+Every effect is a small script. Its data: +0x10 places and directions, +0x50 whole numbers, +0x60 numbers, +0x70 places in memory, +0xA0 player,
++0xC4 and +0xC8 loop, +0xCC pictures to wait, +0xD0 where the script is, +0xDC how many, +0xE0 models, +0xE4 small pictures.
+The first number of a command is its group, table 0x1F7510:
+0 running, 1 sound and tests, 2 places and directions, 3 whole numbers and angles (0x1939C0), 4 numbers, 5 numbers anywhere in memory (0x193CEC), 6 how to draw,
+7 models, 8 bones of models, 9 small pictures, 10 moves models by itself, 11 moves small pictures by itself, 12 messages, 13 touching, 14 and 15 ready-made ones.
+= 0x190EEC | Effect: moves everything by itself
+For each thing that groups 10 and 11 began: moves, grows, turns or fades it until its time is over.
+= 0x191F2C | Effect commands 0: running
+End, jump, loop, wait (also by chance), start other effects.
+= 0x192E6C | Effect commands 1: sound and tests
+= 0x192FDC | Effect commands 2: places and directions
+Set, by chance, turn around, add, take away, normal length, place of a bone.
+= 0x193A54 | Effect commands 4: numbers
+0 to 3 add, take away, times and divided by a fixed number, 4 set, 5 by chance, 6 to 9 the same with two of its own numbers.
+= 0x1940D0 | Effect commands 6: how to draw
+How it mixes with the picture, fog, depth, light and colour.
+= 0x1944E0 | Effect commands 7: models
+Place, turn, size, colour, show and draw them.
+= 0x196DC8 | Effect commands 8: bones of models
++0x50 place, +0x60 size, +0x70 turn of each bone.
+= 0x1990A8 | Effect commands 9: small pictures
+Which picture, place, size, turn and colour, and draws them.
+= 0x19B078 | Effect commands 10: moves models by itself
+= 0x19E258 | Effect commands 11: moves small pictures by itself
+= 0x1A16B8 | Effect commands 12: messages
+Sends messages to other tasks, or says which part of the script runs when one comes.
+= 0x1A17BC | Effect commands 13: touching
+Does it touch the floor, a wall or a fighter? For things that fly and hit.
+= 0x1A1F88 | Effect commands 14: ready-made small pictures
+= 0x1A3358 | Effect commands 15: ready-made ones for single attacks
+= 0x1A5CA0 | Ribbon: its task
+= 0x1A5FC0 | Ribbon: adds points on a soft curve
+= 0x1A6104 | Ribbon: draws the band, kind 0
+= 0x1A6A88 | Ribbon: draws the band, other kinds
+= 0x1A7204 | Ribbon: draws its round end, kind 0
+= 0x1A7824 | Ribbon: draws its round end, other kinds
+= 0x1A7DFC | Trail of a small picture: remembers its places
+= 0x1A7F74 | Trail of a small picture: draws it
+= 0x1A891C | Zigzag line: makes its points by chance
+Looks like lightning or a crack.
+= 0x1A8C3C | Zigzag line: draws it
+= 0x1A9978 | Trail behind arms and legs: its task
+Keeps the last 8 places of two bones, one on each side of the band.
+= 0x1A9DFC | Trail behind arms and legs: draws it, old way
+= 0x1AA060 | Trail behind arms and legs: a piece turned with the camera
+= 0x1AA6FC | Trail behind arms and legs: draws one piece
+= 0x1AAB90 | Trail behind arms and legs: gets a soft curve ready
+= 0x1AAEA8 | Trail behind arms and legs: a point on the soft curve

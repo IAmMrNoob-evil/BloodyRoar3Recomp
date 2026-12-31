@@ -1,0 +1,138 @@
+# Part 1: menus and screens
+# Fighter numbers: 1 Alice, 2 Bakuryu, 3 Busuzima, 4 Gado, 5 Jenny, 6 Long, 7 Shina, 8 Shenlong, 9 Xion, 10 Stun, 11 Uriko, 12 Yugo, 13 Kohryu, 14 Uranus.
+
+= 0x146AE8 | Life bar or beast gauge of one fighter: its task
+Started by script command group 0x21. Flags at +4: 1 life bar, 2 beast gauge, 0x10 not drawn, 0x20 hidden while the fighter is in state 3.
+Of the fighter: +0x244 damage taken so far, +0x248 the part of it that stays, +0x254 life, +0x264 beast gauge (7680 = one full bar).
+The colours depend on the state of the fighter: human, beast or the higher beast.
+= 0x146E5C | Life bar: draws one piece and moves it
+= 0x14715C | Life bar: works out how long a piece is
+The part that shows lost life waits 60 pictures, then follows by 1/16 of the rest each picture.
+= 0x1475BC | Life bar: copies a piece
+= 0x1A93C0 | Watch mode (CPU battle): the whole screen
+Opens the simple select screen (kind 3), makes two computer fighters and lets them fight (game kind 6).
+= 0x1A97A0 | Time on the screen: its task
+Shows the time that is counted at 0x1F5C24.
+= 0x1AB138 | Choice field: its task
+A grid of pictures with a cursor. Flags at +4: 1 left/right, 2 up/down, 0x10 and 0x20 go round at the edge, 0x100 and 0x200 which
+player may move it, 0x400 tells all tasks the result, 0x800 no sound, 0x20000 open, 0x40000 confirmed, 0x80000 closed.
++0x20 columns, +0x24 rows, +0x30 and +0x34 place of the cursor, +0xD8 buttons that confirm, +0xDC buttons that cancel, +0xE4 the pictures.
+= 0x1AB28C | Choice field: makes its pictures
+= 0x1AB4A4 | Choice field: ends its pictures
+= 0x1AB528 | Choice field: moves the cursor, confirms, cancels
+Sounds: 9 confirm, 6 cancel, 0xB sideways, 0xA up and down.
+= 0x1ABF8C | Controller settings: next or previous action for a button
+= 0x1AC000 | Controller settings: its task
+8 buttons for each of 2 players, saved at 0x1F5C48 (0x10 bytes for each player). 13 actions to choose from: table 0x1F7698, names 0x1F7660.
+START ends it, SELECT sets the first values.
+= 0x1AC640 | Menu picture: its task
+Nearly every picture in the menus is one of these. It runs its own small list of animation commands, see 0x1ACC78.
+= 0x1AC708 | Menu picture: draws it
+= 0x1ACC78 | Menu picture: runs its animation commands
+Command numbers: 1 which cut-out, 2 colour, 4 angle, 8 size, 0x10 move, 0x20 takes over a position, 0x40 start of a loop, 0x80 again,
+0x100 jump, 0x200 jump by chance, 0x400 wait, 0x800 wait for a random time, 0x1000 and 0x2000 flags on and off,
+0x4000 and 0x8000 drawing flags on and off, 0x10000 and 0x20000 text, 0x40000 jump when a button is pressed,
+0x80000 starts a script when it has arrived, 0x100000 adds to the cut-out number, 0x200000 stop, 0x400000 end of the picture.
+= 0x1AE69C | Menu picture: makes one
+Parameters: list of commands, texture, 0, place in the row of tasks, position, size, 1 = in front of the others.
+= 0x1AE7F0 | Text: loads the letters
+From 'isshiki/cmn'.
+= 0x1AE8E0 | Text: writes one
+Parameters: scale x, scale y, text, x, y, colour (0x80808080 = normal), letter set (1, 2, 4 or 8).
+= 0x1AEA04 | Text: writes one, with a depth
+= 0x1AEB30 | Text: how wide it is
+= 0x1AEBFC | Text: does the work of writing it
+Backspace and a digit in the text change the colour, a line break starts a new line.
+= 0x1AEFA8 | Text: writes digits with any texture
+= 0x1AF1E8 | Text: writes one with an own list of letters
+= 0x1AF48C | Text: number of a letter in the letter picture
+The order of the letters is at 0x1F76B8. -1 = new line, -2 = colour.
+= 0x1AF4E4 | Text: number of a digit in the digit picture
+= 0x1AF51C | Text: number of a letter in an own list
+= 0x1AF570 | VS screen: task that prepares drawing behind the pictures
+= 0x1AF68C | VS screen: its task
+Pictures from 'isshiki/versus': both faces, both names and the stage.
+= 0x1AFD44 | VS screen: picture of the stage
+= 0x1AFE78 | VS screen: face of a fighter
+Parameter: number of the fighter, 1 to 14.
+= 0x1AFF88 | VS screen: name of a fighter
+= 0x1B0098 | VS screen: its texts
+STAGE n, FINAL STAGE, SPECIAL STAGE, FIGHT n, PRACTICE, CPU BATTLE, DEMONSTRATION, and NOW LOADING...
+= 0x1B0338 | Ranking: task that prepares drawing
+= 0x1B0410 | Ranking: its task
++4 = place of the new entry, -1 when it runs by itself. +8: 0 shows the tables in turn, 1 arcade, 2 survival.
+Which table (0x20D6A8): 0 arcade at 0x1F5628, 1 versus at 0x1F5740, 2 survival at 0x1F5858.
+One entry is 0x1C bytes: name, +0xC time in 1/60 seconds, +0x10 wins, +0x14 stages, +0x18 fighter.
+= 0x1B1AB0 | Ranking: its steps
+First the title flies in, then the rows from 10th up to 1st.
+= 0x1B2F7C | Ranking: moves one row
+The function for each row is in the table at 0x2068E0.
+= 0x1B3310 | Ranking: moves the row of the 1st
+= 0x1B34D4 | Ranking: moves the row of the 2nd or 3rd
+= 0x1B3794 | Ranking: moves a row from 4th to 10th
+= 0x1B39C0 | Ranking: shows the row of the 1st
+= 0x1B3A38 | Ranking: hides the row of the 2nd or 3rd
+= 0x1B3AD0 | Ranking: shows the row of the 2nd or 3rd
+= 0x1B3B68 | Ranking: hides a row from 4th to 10th
+= 0x1B3BD0 | Ranking: shows a row from 4th to 10th
+= 0x1B3C38 | Ranking: text of the result (time, wins or stages)
+= 0x1B3E10 | Ranking: face of an entry
+= 0x1B3FEC | Ranking: name picture of a fighter
+= 0x1B4068 | Records: writes one page of them
+Called by script command group 0x20.
+0: arcade ranking
+1: versus ranking
+2: survival ranking
+3: every fighter: how often played, and how often won against the computer and against people
+4: table of who wins against whom
+= 0x1B51E4 | Ranking: ends all pictures
+= 0x1B5430 | Ranking: blinking DEMONSTRATION
+= 0x1B54C8 | Name entry: task that prepares drawing
+= 0x1B55A4 | Name entry: its task
+3 letters out of 46 (table 0x1F8680). The last name is kept at 0x1F4BB0. At the start it also checks what was unlocked (0x1B7378).
+= 0x1B6040 | Name entry: face of the fighter
+= 0x1B614C | Name entry: its texts
+= 0x1B6690 | Name entry: text of the time or the stages
+= 0x1B6770 | Name entry: places the letters
+= 0x1B6844 | Name entry: choosing letters
+Cross takes a letter, triangle goes back. An empty or forbidden name becomes HUD.
+= 0x1B70F0 | Name entry: number of a letter
+= 0x1B7134 | Name entry: fades everything out
+= 0x1B7348 | Copies a word out of a table of 5-byte words
+Nothing in the game calls this.
+= 0x1B7378 | Unlocks modes and makes the message about it
+Called at the start of the name entry with the result, the place in the ranking (0 = 1st) and the player. One mode at a time, in this order.
+What is unlocked is kept in the flags at 0x20D5F4:
+4 sudden death survival: 9 or more in survival. 8 no guard battle: 1st place in arcade.
+0x10 highest difficulty: arcade without a continue. 0x20 knock down battle: 1st place in survival, after sudden death survival.
+0x40 high speed battle: survival, 100 or more fights of this fighter against the computer. 0x80 low speed battle: arcade, every fighter was used.
+0x100 hyper beast battle: arcade, this fighter was used 10 times. 0x200 sumo wrestling battle: survival, this fighter was used 20 times.
+= 0x1B7ED0 | Unlocking: checks the play data
+Kind 0 asks if every fighter was used, kind 1 if this fighter has fought often enough against the computer.
+= 0x1B7F60 | Loading screen: task that prepares drawing
+= 0x1B8084 | Loading screen: its task
+Picture from 'isshiki/loading'.
+= 0x1B8238 | Company logo: starts its task
+= 0x1B8274 | Company logo: its task
+2 pictures from 'isshiki/namco', about 300 pictures long.
+= 0x1B84B8 | Company logo: fades it
+= 0x1B8608 | Notice screen 0: empty in this version
+= 0x1B8610 | Notice screen 0: task that only ends itself
+= 0x1B8660 | Notice screen 1: empty in this version
+= 0x1B8668 | Notice screen: task that prepares drawing
+= 0x1B8790 | Notice screen 1: task that only ends itself
+= 0x1B87E0 | Simple select screen: starts it
+Parameter: 0 survival, 1 versus, 2 practice, 3 CPU battle.
+= 0x1B881C | Simple select screen: its task
+Pictures from 'isshiki/easysel'.
+= 0x1B8BA4 | Simple select screen: takes over what was chosen
+= 0x1B8FBC | Simple select screen: lines for survival
+= 0x1B9458 | Simple select screen: lines for versus
+Both players with costume, and the stage: 0 random, 1 to 9.
+= 0x1B9C60 | Simple select screen: lines for practice
+= 0x1BA42C | Simple select screen: lines for the CPU battle
+= 0x1BABF8 | Simple select screen: how many fighters can be chosen
+12, one more for each of the bits 1 and 2 at 0x1F4BD4 (the hidden fighters Kohryu and Uranus).
+= 0x1BAC20 | Simple select screen: draws the row of small faces
+= 0x1BADA8 | Simple select screen: place of a fighter in the row
+The order of the row is at 0x1F8A78. It is by name, so it differs from the fighter numbers: Stun 10, Uriko 11 and Xion 9 follow Shenlong 8.

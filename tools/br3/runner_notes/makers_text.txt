@@ -1,0 +1,51 @@
+# Part 27: texts for the makers, on the screen and on their PC, and some first values
+
+= 0x10FC88 | Screen text: sets its colour
+Red, green, blue and strength.
+= 0x10FCB4 | Screen text: gets it ready
+First value: 0 off, 1 sent at once, 2 into the drawing list, 0x11 sent at once without waiting in line. Then the place, and how many KB.
+= 0x10FE3C | Screen text: begins at the top again, every picture
+= 0x10FE6C | Screen text: off
+= 0x10FE78 | Screen text: sets the place
+= 0x10FEB0 | Screen text: writes something
+Works like printf. Small letters of 8 by 8 points out of the program itself (0x1FB8F0), so it works without loading anything.
+A handy way to show own values in a mod.
+= 0x110068 | Screen text: draws the letters into the drawing list
+= 0x110480 | Screen text: draws the letters into a list of its own
+= 0x11085C | Screen text: draws one point
+Nothing calls it directly.
+= 0x11F550 | Vibration: lets one motor run
+Player, motor (0 small, 1 big), how long, how strong. Hits use the small one.
+= 0x11F58C | Vibration: lets both motors run
+Player, time and strength of the small one, time and strength of the big one.
+= 0x11F5C0 | Values for all: first values
+0x1F4070 to 0x1F4300 and 0x1F4300 to 0x1F4320. The country 0x1F430E is set to 1 (USA) here. 0 would be Japan, see 0x1C4078 for what that does to the sounds.
+= 0x11F64C | Makers: prints where the shared values are
+= 0x11F80C | Makers: prints where the program's data begins
+= 0x11F85C | Makers: prints the place of the stack
+= 0x11F884 | Makers: prints which version this is
+USA, CDBOOT, CDVD, RELEASE.
+= 0x11F8E0 | Values for all: ready for a new part of the game
+Also begins the chance numbers with the running clock, so they are different each time.
+= 0x11F938 | Chance: mixes the table of 256 numbers
+= 0x11F9C0 | Chance: begins from a number
+The same number gives the same row again.
+= 0x11FAC8 | Makers: prints an error and stops the program
+= 0x11FAE8 | Makers: writes free memory, tasks, files and the clock on the screen
+= 0x11FBA8 | Screen text: four values
+= 0x11FC3C | Screen text: a direction, from radians into degrees
+= 0x11FCE8 | Screen text: a direction, from the game's angles into degrees
+= 0x11FDAC | Screen text: three values and an angle
+= 0x11FE50 | Screen text: four whole numbers
+= 0x11FEA0 | Screen text: a matrix
+= 0x11FFD8 | Prints four values
+= 0x12006C | Prints a direction, from radians into degrees
+= 0x120118 | Prints a direction, from the game's angles into degrees
+= 0x1201DC | Prints three values and an angle
+= 0x120280 | Prints four whole numbers
+= 0x1202D0 | Prints a matrix
+= 0x120408 | Prints a list where each entry knows the next one
+= 0x120488 | Clock: empty
+= 0x120490 | Clock: number of the day since long ago
+From year, month, day, hour, minute and second.
+= 0x120698 | Clock: from the number of the day back to a date

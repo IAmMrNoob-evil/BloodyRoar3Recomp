@@ -1,0 +1,400 @@
+# Part 21: everything that draws: models, pictures, letters, lines, the screen
+# exact: the picture stays right when a surface goes far into the distance (the makers wrote _ST)
+
+= 0x100008 | Program: the very first function
+Clears the memory of the game's values and calls the main program (0x1BADE0).
+= 0x1000B0 | Program: ends
+= 0x1000C0 | 3D: sends the programs for the 3D part
+And writes down where each of them begins.
+= 0x100900 | Model file: turns distances of one part into addresses
+= 0x100BA4 | Model file: turns all distances into addresses
+A .ttm file: +0x08 its parts (0x80 bytes each), +0x0C how many, +0x10 points, +0x18 bones or sides, +0x1C how many bones (0: stiff model), +0x24 parts between bones, +0x28 names of the bones, +0x2C how many names.
+= 0x100C84 | Model file: turns the addresses back into distances
+= 0x100D70 | Model: gives the see-through strength of now
+= 0x100D78 | Model: drawing command for a kind of triangles
+= 0x100E10 | Model: drawing command for a kind of triangles, see-through
+= 0x100EA8 | Model: how the next models are drawn
+First value 1: only lines instead of surfaces. 0x10: flat, not shaded. Second: with picture. Third: with fog. Fourth: see-through, and smooth edges with 0x10. Counts after the parts were set again with 0x1055A8 or 0x1056B0.
+= 0x101018 | 3D: values for cutting and size
+= 0x101058 | 3D: sends view, lights and settings for one model
+= 0x101150 | 3D: writes view, lights and settings in front of a prepared model
+= 0x1011E8 | Model packet: beginning with the matrix
+= 0x10127C | Model packet: other settings for the drawing part
+= 0x10136C | Model packet: triangles, shaded
+This kind is lit: the lights of the stage decide the colour. Also works out which side of the triangle is the front.
+= 0x101664 | Model packet: triangles, flat
+= 0x1018D8 | Model packet: strip, shaded
+= 0x101B78 | Model packet: triangles with picture, shaded
+= 0x101D20 | Model packet: triangles with picture, flat
+= 0x101EC8 | Model packet: triangles with picture (exact), shaded
+= 0x102220 | Model packet: triangles with picture (exact), flat
+= 0x1024A4 | Model packet: strip with picture, shaded
+= 0x102608 | Model packet: strip with picture (exact), shaded
+= 0x1028A0 | Model packet: triangles, shaded, without light
+Light is off for this kind: every corner has its own colour in the file, red, green, blue, strength. The makers called it OFF.
+= 0x102A44 | Model packet: triangles, flat, without light
+= 0x102BE4 | Model packet: strip, shaded, without light
+= 0x102D1C | Model packet: triangles with picture, shaded, without light
+= 0x102EB4 | Model packet: triangles with picture, flat, without light
+= 0x10304C | Model packet: triangles with picture (exact), shaded, without light
+= 0x1031E4 | Model packet: triangles with picture (exact), flat, without light
+= 0x10337C | Model packet: strip with picture, shaded, without light
+= 0x1034AC | Model packet: strip with picture (exact), shaded, without light
+= 0x1035DC | Model: draws one part, put together while drawing
+Two places in the fast memory take turns, so one is filled while the other is sent.
+= 0x1038C4 | Model: draws all parts, put together while drawing
+= 0x103978 | Model: prepares one part
+Later it can be sent as it is, which is much faster.
+= 0x103BC4 | Model: prepares all parts
+= 0x103CCC | Model: prepares all parts, with room for several drawings
+= 0x103DEC | Model see-through: goes over the matrix
+= 0x103DFC | Model see-through: triangles, shaded
+= 0x103EF0 | Model see-through: triangles, flat
+= 0x103FE8 | Model see-through: strip, shaded
+= 0x1040DC | Model see-through: triangles with picture, shaded
+= 0x1041C4 | Model see-through: triangles with picture, flat
+= 0x1042AC | Model see-through: triangles with picture (exact), shaded
+= 0x1043A8 | Model see-through: triangles with picture (exact), flat
+= 0x1044A0 | Model see-through: strip with picture, shaded
+= 0x104580 | Model see-through: strip with picture (exact), shaded
+= 0x104674 | Model see-through: triangles, shaded, without light
+= 0x104744 | Model see-through: triangles, flat, without light
+= 0x10480C | Model see-through: strip, shaded, without light
+= 0x1048D0 | Model see-through: triangles with picture, shaded, without light
+= 0x1049A4 | Model see-through: triangles with picture, flat, without light
+= 0x104A6C | Model see-through: triangles with picture (exact), shaded, without light
+= 0x104B3C | Model see-through: triangles with picture (exact), flat, without light
+= 0x104C04 | Model see-through: strip with picture, shaded, without light
+= 0x104CC8 | Model see-through: strip with picture (exact), shaded, without light
+= 0x104D88 | Model see-through: one part
+Goes through a prepared part and changes only the strength of its points.
+= 0x105014 | Model: ties a prepared part to its matrix
+= 0x105028 | Model: ties one prepared part to its matrix
+= 0x105054 | Model: ties all prepared parts to the bones
+= 0x1050F8 | Model: puts all prepared parts one after the other
+See-through ones come at the end.
+= 0x105284 | Model: puts all prepared parts one after the other, one strength for all
+= 0x105424 | Model see-through: one part, stiff model
+= 0x1054A8 | Model see-through: one part, body
+= 0x105540 | Model: makes one part solid again
+= 0x1055A8 | Model: makes everything solid again
+= 0x105638 | Model: how see-through one part is
+0 is not there, 0x80 is solid.
+= 0x1056B0 | Model: how see-through everything is
+0 is not there, 0x80 is solid.
+= 0x105750 | 3D: sends a list now
+= 0x105774 | Model: draws a prepared one
+= 0x105834 | Model: draws a prepared one, mixed with one strength for all
+= 0x105900 | Model: begins drawing part by part
+= 0x1059AC | Model: draws a prepared one, without its pictures
+= 0x1059F4 | Model: draws one prepared part
+= 0x105A70 | Model: draws all prepared parts
+= 0x105B04 | Sending: forgets what is waiting
+= 0x105B8C | Sending: lets the console finish
+= 0x105B9C | Sending: holds both ways
+= 0x105BC0 | Sending: lets both ways go on
+= 0x105BF4 | Sending: starts a stuck way again
+= 0x105C54 | Sending: waits until the 3D way is free
+After a long time it says Vif1 timeout and starts it again.
+= 0x105D38 | Sending: waits until the 2D way is free
+= 0x105E18 | Sending: waits until everything is done
+= 0x105F58 | Sending: a list for the 3D way
+If it is busy the list waits. Up to 256 can wait.
+= 0x10611C | Sending: a list for the 2D way
+Up to 16 can wait.
+= 0x1062F0 | Sending: tells the console to report when the 3D way is done
+= 0x106340 | Sending: no reports of the 3D way any more
+= 0x106388 | Sending: tells the console to report when the 2D way is done
+= 0x1063D8 | Sending: no reports of the 2D way any more
+= 0x106420 | Sending: starts the next waiting list
+= 0x1065DC | Sending: goes on if a report came in between
+= 0x106690 | Sending: the 3D way is done
+= 0x106760 | Sending: the 2D way is done
+= 0x106838 | Sending: empty
+= 0x106840 | Sending: waits until no 3D list is left
+Gives up after a long wait and says so.
+= 0x106954 | Sending: waits until no 2D list is left
+= 0x106A6C | Sending: waits until nothing is left
+= 0x106C28 | View: where is a place behind the target on the screen?
+= 0x106CA4 | Model file: its parts are tested whether they can be seen
+= 0x106CE8 | Model: exchanges shown and hidden parts
+= 0x106DC8 | Model: which parts are in the picture?
+Bit 4 hides a part, bit 0x20 says it has to be cut at the edge.
+= 0x107008 | Model part: is its middle in the picture?
+= 0x107058 | Model part: is its box in the picture?
+= 0x1071E4 | Model part: is its box in the picture? (body)
+= 0x107370 | Model part: sets the shift of its picture, two values
+= 0x107428 | Model part: sets the shift of its picture
+For water, clouds and other pictures that move over a surface.
+= 0x10743C | Model part: sets the shift of its picture from a place
+= 0x10745C | Model part: moves its picture
+= 0x107510 | Model part: moves its picture by a place
+= 0x107804 | 3D: sends the directions of the lights
+= 0x10792C | 3D: sends the colours of the lights
+= 0x107B34 | Makers: a bar with two values
+= 0x107C78 | Model file: moves the places of its pictures in the video memory
+= 0x107F64 | Makers: draws where a point faces
+= 0x108030 | Makers: draws where all points of a model face
+= 0x1083AC | 3D: gets everything ready
+= 0x1083F0 | Body file: turns distances of one part into addresses
+= 0x108694 | Body file: turns all distances into addresses
+= 0x10875C | Body file: turns the addresses back into distances
+= 0x108924 | Body packet: beginning
+= 0x1089A8 | Body packet: triangles, shaded
+Every corner has its own bone, so skin can bend. The makers called it CL.
+= 0x108BDC | Body packet: triangles, flat
+= 0x108E14 | Body packet: strip, shaded
+= 0x1090E8 | Body packet: triangles with picture, shaded
+= 0x109308 | Body packet: triangles with picture, flat
+= 0x109528 | Body packet: strip with picture, shaded
+= 0x1096C0 | Body packet: triangles with picture (exact), shaded
+= 0x1098EC | Body packet: strip with picture (exact), shaded
+= 0x109BB8 | Body packet: triangles, shaded, without light
+= 0x109DD4 | Body packet: strip, shaded, without light
+= 0x109F44 | Body packet: triangles with picture, shaded, without light
+= 0x10A15C | Body packet: strip with picture, shaded, without light
+= 0x10A2C4 | Body packet: triangles with picture (exact), shaded, without light
+= 0x10A4DC | Body packet: strip with picture (exact), shaded, without light
+= 0x10A654 | Body: draws one part, put together while drawing
+= 0x10A940 | Body: draws all parts, put together while drawing
+= 0x10A9BC | Body: prepares one part
+= 0x10AC28 | Model see-through: goes over other settings
+= 0x10AC48 | Body see-through: goes over the beginning
+= 0x10AC58 | Body see-through: triangles, shaded
+= 0x10AD58 | Body see-through: triangles, flat
+= 0x10AE58 | Body see-through: strip, shaded
+= 0x10AF4C | Body see-through: triangles with picture, shaded
+= 0x10B034 | Body see-through: triangles with picture, flat
+= 0x10B11C | Body see-through: strip with picture, shaded
+= 0x10B200 | Body see-through: triangles with picture (exact), shaded
+= 0x10B300 | Body see-through: strip with picture (exact), shaded
+= 0x10B3FC | Body see-through: triangles, shaded, without light
+= 0x10B4CC | Body see-through: strip, shaded, without light
+= 0x10B590 | Body see-through: triangles with picture, shaded, without light
+= 0x10B664 | Body see-through: strip with picture, shaded, without light
+= 0x10B730 | Body see-through: triangles with picture (exact), shaded, without light
+= 0x10B804 | Body see-through: strip with picture (exact), shaded, without light
+= 0x10B8D0 | Body see-through: one part
+= 0x10BB34 | Body bones: triangles, shaded
+= 0x10BB94 | Body bones: triangles, flat
+= 0x10BBF4 | Body bones: strip, shaded
+= 0x10BC2C | Body bones: triangles with picture, shaded
+= 0x10BC8C | Body bones: triangles with picture, flat
+= 0x10BCEC | Body bones: strip with picture, shaded
+= 0x10BD28 | Body bones: triangles with picture (exact), shaded
+= 0x10BD88 | Body bones: strip with picture (exact), shaded
+= 0x10BDC4 | Body bones: triangles, shaded, without light
+= 0x10BE20 | Body bones: strip, shaded, without light
+= 0x10BE58 | Body bones: triangles with picture, shaded, without light
+= 0x10BEB8 | Body bones: strip with picture, shaded, without light
+= 0x10BEF4 | Body bones: triangles with picture (exact), shaded, without light
+= 0x10BF54 | Body bones: strip with picture (exact), shaded, without light
+= 0x10BF90 | Body bones: ties one prepared part to its bones
+= 0x10C1B0 | Body sides: triangles, shaded
+After the bones moved: does each triangle still face the way its points say? Writes 1 or -1 into the prepared part.
+= 0x10C558 | Body sides: triangles, flat
+= 0x10C900 | Body sides: strip, goes over it
+= 0x10C92C | Body sides: triangles with picture, goes over it
+= 0x10C960 | Body sides: triangles with picture, flat, goes over it
+= 0x10C994 | Body sides: strip with picture, goes over it
+= 0x10C9C4 | Body sides: triangles with picture (exact)
+= 0x10CD70 | Body sides: strip with picture (exact), goes over it
+= 0x10CDA0 | Body sides: one part
+= 0x10CF30 | Body sides: all parts
+= 0x10CFC8 | Pictures: sends a piece straight to the drawing part
+= 0x10D1A4 | Sending: starts a 2D list now
+= 0x10D1F0 | Sending: starts a 3D list now
+= 0x10D23C | Drawing list: ends it and sends it now
+= 0x10D384 | Pictures: puts loading a picture into a list
+= 0x10D574 | Pictures: loads one into the video memory now
+= 0x10D614 | Pictures: loads a packed one into the video memory
+= 0x10D6AC | Picture file: where the free room behind it begins
+= 0x10D84C | Picture file: loads all pictures into the video memory
+= 0x10DA14 | Picture file: loads one picture into the video memory
+= 0x10DBE8 | Picture file: loads all pictures, before a model is drawn
+= 0x10DFBC | Picture file: loads one picture, in the order of drawing
+= 0x10E378 | Picture file: prepares a list that loads all pictures
+= 0x10E840 | Pictures: which power of two holds this size
+= 0x10E8D4 | Pictures: next power of two
+= 0x10E968 | Pictures: room one needs in the video memory
+= 0x10EABC | Pictures: room its colour table needs
+= 0x10EB50 | Pictures: width in the video memory
+= 0x10EB80 | Picture file: moves all places in the video memory
+= 0x10EC58 | Picture file: room all pictures need
+= 0x10ED8C | Picture file: gives every picture its place
+= 0x10EEE0 | Picture file: has this picture a colour table?
+= 0x10EF3C | Picture file: writes the description of a picture
+0x24 bytes. +0x14 is the width, +0x18 the height.
+= 0x10F064 | Picture file: writes the descriptions of all pictures
+= 0x10F16C | Picture file: shows one on the screen
+= 0x10F240 | Picture file: shows one on the screen, bigger or smaller
+= 0x10F3D4 | Picture file: prints its values
+= 0x10F508 | Loading command: beginning of a list
+= 0x10F558 | Loading command: any setting
+= 0x10F584 | Loading command: where the data lies
+= 0x10F5D4 | Loading command: where to in the video memory
+= 0x10F604 | Loading command: place inside the picture
+= 0x10F634 | Loading command: size
+= 0x10F660 | Loading command: go
+= 0x10F684 | Packed picture: turns its colours into normal ones
+With the part of the console that also shows movies.
+= 0x10F808 | Packed picture: makes one with 16 colours
+= 0x10F988 | Packed picture: sends it
+= 0x10F9D8 | Packed picture: makes the list that loads it
+In squares of 16 by 16.
+= 0x110B68 | Letters: one colour table, with a shadow
+= 0x110C3C | Letters: all colour tables
+= 0x110EE8 | Letters: number of a Japanese letter
+From the usual code (Shift JIS) into row and column.
+= 0x110F78 | Letters: loads them
+From cmn/sce20i22.gf or cmn/sce24i26.gf.
+= 0x111078 | Letters: gives them back
+= 0x1110FC | Letters: chooses the small or the big ones
+= 0x111108 | Letters: loads the colours
+= 0x111134 | Letters: loads one letter into the video memory
+= 0x1112F0 | Letters: writes a text
+Place 0x1F4C14 and 0x1F4C16, size 0x1F3F3C and 0x1F3F40, colour 0x1F3F54.
+= 0x1116C8 | Pen: first values
+= 0x111738 | Pen: fog, see-through, smooth edges
+For the shapes that follow.
+= 0x11176C | Pen: how see-through things are mixed
+0 not at all. 1 and 3 add light. 2 and 4 take light away. 5 the usual way. 7 makes brighter what is behind, 8 makes it darker, 9 draws nothing that can be seen.
+= 0x111AF0 | Pen: how things are mixed, one strength for all
+The same numbers as in 0x11176C.
+= 0x111E68 | Pen: tests for strength and depth
+First value: 1 only what is nearer, 2 also what is equally near, otherwise always. With 0x10 also the strength of each point is tested: second value how, third value against what.
+= 0x1121B4 | Pen: forgets the picture parts that were kept
+Needed after a picture in the video memory was changed.
+= 0x112454 | Pen: draws only every second line
+= 0x112714 | Pen: colours that get too bright stay white or begin again
+= 0x1129BC | Pen: marks everything drawn as solid
+= 0x112C74 | Pen: strength of picture points that have none
+= 0x112F24 | Pen: does it write into the depth?
+1 is no. See-through things use that, so what is behind them is still drawn.
+= 0x11320C | Pen: smooth or hard pixels when a picture gets bigger
+1 is smooth, 0 is hard.
+= 0x1134DC | Pen: draws into another place of the video memory
+= 0x1137D4 | Pen: colour of the fog
+= 0x113A94 | Fog: how much there is at a depth, from near and far end
+= 0x113B3C | Fog: sets near and far end
+= 0x113B98 | Fog: sets it around a place
+= 0x113CDC | Fog: sets the near end, a part of the way
+= 0x113DBC | Fog: how much there is at a depth
+= 0x113E10 | Fog: remembers its colour
+= 0x113E20 | Fog: writes its ends into two rows
+= 0x113E34 | Fog: writes its ends into a matrix
+= 0x113E48 | Pictures: puts loading one into the drawing list
+= 0x114120 | Pictures: puts loading one into the drawing list, second copy
+= 0x1143F8 | Draws a point
+= 0x114754 | Draws a line
+= 0x114AE8 | Draws a line with two colours
+= 0x114EB8 | Draws a rectangle
+First value how, then place, size, colour. A colour is strength, blue, green, red from left to right, 0x80 is full.
+= 0x115280 | Draws a rectangle with four colours
+= 0x1156C0 | Draws a rectangle with a picture
+= 0x115CE8 | Draws a picture around its middle
+= 0x11630C | Draws a picture around its middle, turned
+= 0x116C0C | Draws a frame
+= 0x116FA0 | Draws a circle
+16 lines.
+= 0x117290 | Draws a line in the scene
+= 0x11767C | Draws several lines in the scene, one after the other
+= 0x117AC4 | Draws a line in the scene with two colours
+= 0x117EDC | Size at this distance
+= 0x117EFC | Width and height at this distance
+= 0x117F38 | Draws a picture in the scene, always facing the camera
+= 0x118688 | Draws a picture in the scene, turned
+= 0x11900C | Draws three axes
+Red, green and blue.
+= 0x119148 | Draws a cross in the scene
+= 0x119278 | Draws a box in the scene, as lines
+= 0x119510 | Draws a circle around a ball in the scene
+= 0x11978C | Draws a net of lines in the scene
+= 0x119B38 | Drawing: empty
+= 0x11BFE8 | System: starts the reports for each picture
+= 0x11C004 | System: empties the fast memory
+= 0x11C028 | System: empties the fast memory, second name
+= 0x11C04C | Memory: gets the big piece for the game
+0x1CC0000 bytes, almost everything the console has.
+= 0x11C080 | Sending: first values
+= 0x11C0FC | Picture: empty
+= 0x11C104 | Picture: sends all drawing lists
+= 0x11C158 | Picture: empty
+= 0x11C160 | Picture: begins the drawing lists
+= 0x11C1AC | Picture: ends the drawing lists
+= 0x11C1F8 | Model list: gets its memory
+= 0x11C2D8 | Model list: sends what is in it now
+Whatever is drawn after that lies over it.
+= 0x11C4BC | Model list: sends what is in it now, after loading pictures
+= 0x11C6A8 | Model list: end of the picture
+= 0x11C764 | Model list: waits until it is drawn
+= 0x11C780 | Model list: empty
+= 0x11C788 | Model list: empty
+= 0x11C790 | Model list: gives its memory back
+= 0x11C7DC | Drawing list: gets its memory
+16 lists that take turns.
+= 0x11CA3C | Drawing list: waits until it is drawn
+= 0x11CA58 | Drawing list: sends one
+= 0x11CA8C | Drawing list: sends this one and takes the next
+= 0x11CC20 | Drawing list: gives its memory back
+= 0x11CC80 | Drawing list: begins
+= 0x11CCD4 | Drawing list: ends
+= 0x11CD10 | Makers: bar that shows how full the drawing list is
+= 0x11CDF8 | Speed: after how many pictures of the TV the game goes on
+1 is 60 a second, 2 is 30.
+= 0x11CE14 | Picture: empty
+= 0x11CE20 | Picture: empty
+= 0x11CE28 | Picture: empty
+= 0x11CE38 | Picture: empty
+= 0x11CE48 | Picture: empty
+= 0x11CE58 | Makers: prints the time of one picture
+= 0x11CE90 | Picture: empty
+= 0x11CE98 | Makers: bar with the time of one picture
+= 0x11CF54 | Pause: stops the fight for some pictures
+Hits use this: both fighters stand still for a moment.
+= 0x11CF80 | Pause: goes on one picture
+= 0x11CFE4 | Pause: chooses which one there is
+1 makers, 2 in a fight, 3 practice, below 0 none.
+= 0x11D07C | Pause: gives its memory back
+= 0x11D0B4 | Pause: every picture
+Without a menu this is the simple pause of the makers. With their settings on it can go picture by picture.
+= 0x11D2E0 | Video memory: empties it
+= 0x11D9D0 | Makers: saves the picture as scr000.bmp on their PC
+= 0x11DCC8 | Screen: empty
+= 0x11DCD4 | Screen: asks for another kind of picture
+= 0x11DCE4 | Screen: sets the kind of picture
+0 and 1: 320 wide, 2 and 3: 384, 4 and 5: 512, 6 and 7: 640. Even: 224 lines, odd: 448 lines. Width 0x1F41B0, height 0x1F41B2. The second value is the angle of view. 0x1F4458 keeps things from looking stretched, a wide picture would begin there.
+= 0x11DFEC | Screen: moves the picture on the TV
+= 0x11E1B8 | Screen: angle of view
+From the width of the picture. 0x1F41BC is the angle, 0x1F4450 the size that comes out.
+= 0x11E26C | Screen: angle of view from the size
+= 0x11E31C | Screen: which part is shown
+= 0x11E490 | Screen: models are drawn from now on
+= 0x11E4C4 | Screen: colour of the empty picture
+= 0x11E5A8 | Screen: no waiting for a line any more
+= 0x11E5B4 | Screen: begins again with the same values
+= 0x11E5DC | Screen: hands a call on to the system
+= 0x11E5F8 | Screen: starts the drawing part again
+= 0x11E62C | Screen: first values for a part of the game
+Which of the two pictures comes first and the speed (0x11CDF8).
+= 0x11E788 | Picture: ends one and begins the next
+Every part of the game calls this once for each picture. Sends the lists, waits for the drawing and the TV, and exchanges the two pictures. While the game is not paused it waits as many TV pictures as 0x11CDF8 says.
+= 0x11EA38 | Picture: notes the time when drawing was done
+= 0x17A040 | Makers: marks of the horizon
+= 0x17A508 | Simple background: sky, colours and a picture that turns with the view
+= 0x17A930 | Simple background: the picture that turns with the view
+= 0x17DD28 | Makers: line from a place into a direction
+= 0x17DE24 | Makers: line from a place into a direction, two colours
+= 0x17DF20 | Makers: line that gives its length
+= 0x17E23C | Makers: test for lines in the scene
+= 0x17E3AC | Draws a filled strip in the scene
+= 0x17E6F0 | Draws a filled fan in the scene
+= 0x17EA30 | Draws a filled fan in the scene, other colour in the middle
+= 0x17EFF0 | Draws a strip in the scene, own colour for each point
+The ribbons behind limbs are drawn with this.
+= 0x17F27C | Draws a fan in the scene, own colour for each point
+Also for the ribbons behind limbs.
+= 0x17F78C | Makers: triangle for a direction, as lines
+= 0x17F864 | Makers: triangle for a direction, filled
+= 0x17F93C | Makers: cone for a direction
+= 0x17FB84 | Draws a filled circle in the scene

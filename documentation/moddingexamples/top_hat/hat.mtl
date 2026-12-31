@@ -1,0 +1,4 @@
+newmtl cloth
+Kd 0.75 0.75 0.75
+newmtl band
+Kd 1 0.15 0.15

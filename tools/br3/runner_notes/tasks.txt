@@ -1,0 +1,104 @@
+# Part 18: tasks and memory
+
+= 0x123424 | Memory: gives a piece back
+= 0x123544 | Memory: gets a piece
+Parameters: the store (0x1F4E78 for nearly everything), size in bytes. Result: the address, 0 when nothing is left.
+= 0x1236A4 | Memory: gets a piece and sets it to 0
+= 0x123860 | Memory: prints the map of all pieces
+= 0x123DCC | Memory, equal pieces: gets memory for a number of pieces of the same size
+Parameters: the store, how many, size of one.
+= 0x124004 | Queue: empties it
+= 0x124024 | Queue: puts something in
+= 0x1240AC | Queue: takes the oldest thing out
+= 0x124138 | Text menu: sets one up
+Parameters: place of the menu, function that draws and changes the lines, number of lines.
+That function gets 0x100 for the title, 0x100+n to draw line n, 0x1FF for the end, and n to change line n.
+= 0x12416C | Text menu: runs it once
+= 0x1241E4 | Text menu: draws the title and all lines
+= 0x124284 | Text menu: up and down
+= 0x1243D4 | Text menu: writes the arrow in front of the chosen line
+= 0x124400 | Text menu: writes the space in front of the other lines
+= 0x12442C | Text menu: left and right change a number
+Parameters: place of the number (2 bytes), smallest, biggest, 1 = with a sound (0x10 = fast). Result: 1 when it changed.
+= 0x124574 | Text menu: the same with steps of 10 and 100
+Hold the cross button for 10 and the square button for 100.
+= 0x1246CC | Text menu: the same with a button of your choice
+= 0x1247E0 | Text menu: writes On or Off
+= 0x124830 | Tasks: starts one at the front of a row
+Parameters: row (0 to 31, they run in this order), function, size of its data. Result: the data.
+The function gets the data and a message. Message 0 means: do the work of this picture.
+In front of the data stand the next task, the one before, the function and where the memory came from.
+= 0x1248AC | Tasks: starts one at the end of a row
+= 0x12494C | Tasks: starts one at the front of a row, with its data set to 0
+= 0x1249C8 | Tasks: starts one at the end of a row, with its data set to 0
+= 0x124A68 | Tasks: gets memory for a number of tasks of the same size
+Parameters: how many, size of the data.
+= 0x124B74 | Tasks: sets up one row
+= 0x124BD4 | Tasks: sets up all 32 rows
+The rows are at 0x1F4E90.
+= 0x124C04 | Tasks: runs all of them once
+= 0x124C54 | Tasks: the same as 0x124C04
+Nothing calls it.
+= 0x124CA4 | Tasks: runs all, the last row first
+= 0x124CF4 | Tasks: runs one
+= 0x124D1C | Tasks: says "this message was for me"
+Counts the answers for 0x124D98.
+= 0x124D2C | Tasks: tells all a message
+Message 1 means: end yourself.
+= 0x124D98 | Tasks: tells a message until enough of them have answered
+= 0x124F7C | Tasks: tells one a message
+= 0x124FA4 | Tasks: moves one behind another
+= 0x124FD4 | Tasks: moves one in front of another
+= 0x125008 | Tasks: ends all of them
+= 0x12508C | Tasks: ends all of one row
+= 0x1251A0 | Tasks: ends one
+= 0x1251F0 | Tasks: finds one by its function
+Used to make sure that a menu is not opened twice.
+= 0x1254AC | Tasks: ends one and frees its data
+= 0x125338 | Tasks: prints the list of all
+= 0x122E30 | Matrix: makes one that looks along a direction
+= 0x122F08 | Packed pieces: gets memory and unpacks piece n into it
+= 0x122F88 | Packed pieces: the same, with the memory set to 0 first
+= 0x123008 | Packed pieces: unpacks piece n to a place
+Such a file begins with the number of pieces and then says where each one starts (-1 = there is none).
+= 0x123084 | Packed pieces: tells how big piece n is when it is unpacked
+= 0x1230FC | Packed pieces: gives the place of piece n as it is in the file
+= 0x12317C | Packed pieces: unpacks one, by its kind
+Kind 0 is a plain copy, 2 is packed. Kind 1 only gives an error.
+= 0x123204 | Packed pieces: kind 0, copies it
+= 0x123234 | Packed pieces: kind 1, only gives an error
+= 0x123254 | Packed pieces: kind 2, unpacks it
+One bit says if the next byte is copied or if bytes that were already unpacked come again.
+= 0x1233B0 | Memory: sets up a store
+= 0x1234E8 | Memory: gives all pieces back
+= 0x123618 | Memory: gets a piece whose address can be divided by 64
+= 0x123788 | Memory: changes the size of a piece and keeps what is in it
+= 0x12381C | Memory: tells how big the biggest free piece is
+= 0x123A14 | Memory: counts the free pieces and checks the chain
+= 0x123B00 | Memory: counts the used pieces and checks the chain
+= 0x123BF8 | Memory: draws the free pieces as a bar on the screen
+= 0x123D40 | Memory: writes a piece into a file
+= 0x123D74 | Memory: tells how big a piece is
+= 0x123D98 | Memory: fills a piece with one byte
+= 0x123E38 | Memory, equal pieces: links them together
+= 0x123EE8 | Memory, equal pieces: prints how many are used
+= 0x123FAC | Queue: makes one
+= 0x124E28 | Tasks: tells all a message, without an answer
+= 0x124E8C | Tasks: tells all a message, the last row first
+= 0x124EF4 | Tasks: tells a message, the last row first, until enough of them have answered
+= 0x1252A8 | Tasks: counts all
+= 0x1252C8 | Tasks: counts those of a list
+= 0x1252F4 | Tasks: counts those of one row
+= 0x12531C | Tasks: counts until the end of a row
+= 0x125358 | Tasks: prints a list, row by row
+= 0x12545C | Tasks: ends one, with the place of its head and not of its data
+= 0x125590 | Tasks, own list: runs all once
+= 0x1255DC | Tasks, own list: runs all, for lists that are linked inside the data
+= 0x125624 | Tasks, own list: ends all
+= 0x125700 | Tasks, own list: tells a message until enough of them have answered
+= 0x125788 | Tasks, own list: the same for lists that are linked inside the data
+= 0x125810 | Tasks, own list: ends all until the next row
+= 0x125908 | Draws a picture that is in the memory of the graphics chip, with its colours
+Nothing calls it.
+= 0x125A40 | Draws a piece of the memory of the graphics chip as a picture
+Parameters: x, y, width, height, place, kind of pixels, width of the source. The image viewer uses it.

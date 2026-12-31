@@ -1,0 +1,166 @@
+# Part 9: fighters and their moves
+
+= 0x1310D8 | Fighter: first values of moving and hitting
+= 0x1311B8 | Fighter: lets recognised commands run out
+The special attack, the jump attack and the throw wait only a short time.
+= 0x1312EC | Fighter: did it fall out of the ring?
+Finds the floor below. Then the round is most likely lost.
+= 0x131450 | Fighter: remembers what the opponent does
+Into the flags at +0x12C: he attacks, he lies on the floor.
+= 0x1314F4 | Fighter: chooses the next animation
+Asks 0x1364FC and writes the result to +0x220.
+= 0x131594 | Fighter: begins the chosen animation
+Animation 0x90 and up are attacks: number of the attack = animation - 0x90. Clears the values of the last attack.
+= 0x131714 | Fighter: plays at normal speed again
+= 0x131724 | Fighter: plays a part of the animation in a given time
+= 0x13176C | Fighter: plays a part of the animation in a given time, other formula
+= 0x1317B8 | Fighter: asks the script of the fight for something, 0x14
+Not clear yet what it shows. Called when the fighter turns back into a human and when he is hit or thrown.
+= 0x131804 | Fighter: asks the script of the fight if 0x14 is still running
+= 0x131850 | Fighter: first number of act_reversal
+Pictures added to the length in 0x131878.
+= 0x13185C | Fighter: second number of act_reversal
+Last picture for the length in 0x131878, 0 = to the end.
+= 0x131878 | Fighter: makes his animation as long as that of the opponent
+Uses the act_reversal numbers of the opponent.
+= 0x13196C | Fighter: speed of his animations
++0x21C, 256 = normal. Attacks take the speed of his form (+0x820).
+= 0x1319B4 | Fighter: lets the time run for all his counters
+Attack: first +0x274 (until it hits), then +0x270 (while it hits), then +0x278 counts how long it is over.
+Staggering is at +0x2AC. Every press of a button makes it shorter.
+= 0x131D34 | Attack: sets its power
+Script commands anm_atkpow (0), anm_atkaddpow (1, 2) and anm_atkaddpowG (3: grows with the beast gauge). +0x280 damage, +0x288 weight of the hit.
+= 0x131E88 | Attack: sets the direction of the push
++0x27C to the side, +0x284 up.
+= 0x131EB8 | Attack: sets the times
+Script command anm_atktime: when it begins to hit, and for how long.
+= 0x131F90 | Attack: normal trail
+= 0x131FA8 | Attack: starts the trail behind the limb
+= 0x1321A0 | Fighter: voice and sound when he is hit or loses
+= 0x132340 | Fighter: number of a voice
+= 0x132370 | Fighter: number of a voice, same as 0x132340
+= 0x1323A0 | Fighter: voice for the super beast form
+= 0x132454 | Fighter: takes the voice that fits
+Voices 0x23A to 0x23F stand for a kind of shout. Tables 0x1F5D40 to 0x1F5E60, one entry for each fighter.
+= 0x132538 | Prints: number of the animation
+RATE speed, NO now, O last one, N next one.
+= 0x132570 | Prints: values of the attack
+= 0x1325F4 | Prints: counters after being hit
+GURD guarding, DOWN lying, DMG being hit, UKEMI falling well, CAN cannot act.
+= 0x132654 | Name of a flag of an attack
+= 0x13266C | Prints: flags of the fighter as names
+= 0x1328E4 | Prints: pictures of the attacks (frame data)
+For the last attacks of a chain: H pictures until it hits, J pictures while it hits, K pictures after it, Pw power, then what kind of attack it is.
+MESS number 14 in the makers' display menu shows it.
+= 0x133570 | Fighter: looks at the opponent
+Eyes (bones 0x61 and 0x64), and the head (bone 6) when the flag is set.
+= 0x133704 | Fighter: takes the recognised special attack
+If it fits: standing, crouching or in the air. Result: its animation, or -1.
+= 0x1337F0 | Fighter: which beast form he will change into
+4 the normal one, 8 the super beast. Super beast: gauge completely full (2 bars), guard held and punch or kick pressed.
+= 0x1338F0 | Fighter: changes the form
+Changes model, motions, sounds and the values of the form. Forms: at +0x2C human, +0x64, +0x9C and +0xD4 beast, 0x38 bytes each:
++0 flags, +0x24 how fast life comes back, +0x28 weight, +0x2C speed, +0x30 power, +0x34 how much damage he takes (256 = 100 %).
+High speed battle doubles the speed, low speed battle halves it.
+= 0x133BA0 | Fighter: turns back into a human
+= 0x133D4C | Fighter: turns back when the gauge is empty
+= 0x133DF0 | Escape: does it work now?
+Escape is forward and guard, just before the attack arrives (makers' values ESCAPE KEY 13 pictures at 0x1F4BA6, ESCAPE TIME 10 at 0x1F4BA8).
+= 0x133F2C | Guard: switches it on
+In mode 1 (+0x124, the normal one) he guards by himself as long as forward is not held; holding back or the guard button makes it the strong guard.
+In mode 0 he needs the button, and button and back together are the strong guard. Attacks with the flag BREAK do not open the strong guard.
+= 0x133FCC | Guard: guards, or escapes
+A working escape gives animation 0x24 (0x25 in the air) and fills the beast gauge a little.
+= 0x1340FC | Next animation: throws
+He throws, is thrown, or got out of a throw (0x7E, 0x7F).
+= 0x134320 | Next animation: he was hit
+Which one depends on height, weight and direction of the hit, and on whether he stands, crouches or flies:
+0x40 to 0x45 hit while standing or crouching, 0x4F to 0x60 flies, falls or rolls, 0x69 and 0x6A hit while lying, 0x6B his guard was broken, 0x6C lost.
+A beast with an empty gauge turns back.
+= 0x134944 | Next animation: after some hits, guarding is possible again
+= 0x1349C4 | Next animation: while guarding
+0x30 to 0x32 standing and crouching, 0x33 and 0x34 in the air, 0x36 to 0x38 strong guard. Escape is still possible for a short time.
+= 0x134DA0 | Next animation: while flying after a hit
+Close to the floor (0x5A), against a wall (0x61, 0x62), falls out of the ring (0x8A), or catches himself with punch and kick (0x3D, 0x3E).
+= 0x135290 | Next animation: while lying
+Getting up: 0x71 to 0x76, or 0x77 to 0x7C from the other side, depending on the direction. A button makes it faster.
+= 0x135454 | Next animation: while jumping
+= 0x135500 | Next animation: while stepping sideways
+Step 0x1E goes in, 0x1F goes out. It goes on as long as the direction or the button is held.
+= 0x1355FC | Next animation: while dashing
+= 0x1356F8 | Next animation: while ducking
+Stands up (1) when down is let go.
+= 0x135714 | Next animation: while standing
+1 stands, 2 walks forward, 3 walks back, 4 dashes forward, 7 dashes back, 0xB crouches, 0xD and 0xE crouches with forward or back,
+0x11 ducks (guard held, down tapped twice), 0x13 jumps, 0x1E and 0x1F side steps (own buttons; also down then up, or down twice), 0x22 falls,
+0x39 to 0x3B gets ready to guard, 0xBE changes into the beast, 0xBD tries it without a full gauge.
+= 0x135B38 | Next animation: attacks
+Attack number = 0x00 punch, 0x10 kick, 0x20 beast, plus: 0 nothing held, 1 forward, 2 back, 3 down, 4 down forward, 5 down back,
+6 in a dash, 7 in a dash with forward held, 0xA while ducking, 0xB opponent behind, 0xC the same crouching.
+0x30, 0x31, 0x32 hit a lying opponent. The animation is the number + 0x90. Higher numbers come from the command lists (0x138994 and 0x13EABC).
+The beast button without a beast changes the form first, if the gauge is full.
+= 0x1364FC | Fighter: decides the next animation
+Goes through everything above in order: throws, being hit, guarding, flying, lying, jumping, stepping, dashing, crouching, standing, attacks.
+= 0x1369D0 | Fighter: first values
+The most important places in a fighter: +0 flags (1 there, 0x10 lost), +4 player 0 or 1, +0xA 0 = controlled by a person, +0xE fighter, +0x10 costume,
++0x12 form (low half 0 human or 1 beast, high half 0 to 3), +0x14 lost rounds, +0x16 life in percent, +0x18 player, +0x24 opponent,
++0x28 computer, +0x110 model, +0x114 motion, +0x124 mode (1 guards by himself, 2 loses no life, 4 is pushed less),
++0x128 what he does (0x80000000 attacks, 0x40000000 throws, 0x100000 is thrown, 0x30000 lies, 0x800 in the air,
+0x10 crouches, 0x20 ducks, 0x200 steps aside or escapes, 0x400 dashes, 0x1000 jumps, 0x10000000 guards),
++0x134 flags of the attack, +0x138 kind of the last hit, +0x150 attack shapes, +0x154 body shapes for hits, +0x158 body shapes for pushing,
++0x180 place, +0x194 direction, +0x1A8 distance to the opponent, +0x220 animation, +0x234 attack, +0x244 damage taken so far,
++0x254 life, +0x264 beast gauge, +0x36E buttons held, +0x370 buttons just pressed.
+= 0x136AD4 | Fighter: makes the one of a player
+Life in percent comes from the attack level (0x1F52B4).
+= 0x136B78 | Fighter: makes one
+Parameters: player, control (0 person, 0x10 and up computer), fighter, costume, mode, life in percent, 0.
+= 0x136C78 | Fighter: ready for a new round
+In hyper beast battle he begins in the super beast form.
+= 0x136E58 | Fighter, every picture 1: distance to the opponent, buttons, commands
+= 0x136EE8 | Fighter, every picture 2: throws, life, turning, ring, next animation
+= 0x136F74 | Fighter, every picture 3: counters, gauge, walking and jumping
+= 0x136FE0 | Fighter, every picture 4: model and body shapes
+= 0x137020 | Fighter, every picture 5: both together
+Floor, who hits whom, pushing apart, walls, place and eyes.
+= 0x1370F4 | Fighter: empty
+= 0x1370FC | Fighter: prints numbers, the setting MESS
+2: place and direction
+3: buttons, now and the last 16
+4: movement
+5: special attack, jump attack and throw that were recognised
+6: attacks that are chained
+7: flags as names
+8: animation and counters
+9: attack
+10: life and beast gauge
+11: hits in a row
+12: computer opponent, empty
+13: motion
+14: pictures of the attacks (frame data)
+= 0x1372E0 | Fighter: ends and gives everything back
+= 0x137438 | Fighter: finds another one
+= 0x1374B0 | Fighter: finds one whose opponent he is
+= 0x137534 | Fighter: sets the opponent
+= 0x137550 | Fighters: how many are there
+= 0x137598 | Movement: stops everything
+= 0x137600 | Movement: moves and turns the model
+= 0x137638 | Angle of a direction, seen from above
+= 0x137658 | Angle of a direction, up or down
+= 0x1376B4 | Movement: how far he came since the last picture
+= 0x1376F8 | Movement: reads the place from the model
+= 0x13794C | Movement: distance and direction to the opponent
+= 0x137B7C | Movement: turns towards the opponent
+Not when he is turned away by more than a third of a circle.
+= 0x137DF4 | Movement: jumping and flying
++0x1C0 speed up, +0x1C4 its change (weight), +0x1C8 direction, +0x1CC speed forward, +0x1D0 its change.
+= 0x1380FC | Movement: lands on the floor
+= 0x138254 | Movement: walking and being pushed
+Walking: +0x1B4 direction, +0x1B8 speed, +0x1BC change. Being pushed: +0x1D4 direction, +0x1D8 speed, +0x1DC what is left of it each picture.
+= 0x1384E0 | Movement: puts him to the one who throws him
+= 0x13861C | Prints: place and direction
+= 0x13875C | Prints: movement
+= 0x1398B0 | Computer opponent: loads its script
+= 0x139964 | Fighter: buttons of the controller or of the computer
+= 0x1399B4 | Computer opponent: empty
+= 0x1399BC | Computer opponent: random number, 0 to 32767
+= 0x139A10 | Computer opponent: random number between two

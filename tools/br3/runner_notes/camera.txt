@@ -1,0 +1,42 @@
+# Part 14: camera
+# The camera of the fight: +0 flags, +4 kind, +0x54 how fast it follows, +0x84 fighters, +0x94 angle of view, +0xB0 place, +0xC0 what it looks at.
+
+= 0x140BB8 | Camera: first values
+= 0x140C70 | Camera: empty
+= 0x140C78 | Camera: finds the fighters
+= 0x140CF8 | Camera kind 0: moved with the controllers
+For the makers. With the controllers at 0x1F4C30 and 0x1F4C70.
+= 0x140D78 | Camera kind 1: empty
+= 0x140D80 | Camera: a place between two, by time
+Kind 0 even, -1 and -2 other curves, more than 0: this many pictures to get faster and slower.
+= 0x141064 | Camera kind 2: moved by a script
+For special moves, wins and entrances. The place is given by angle, direction and distance (+0x140 to +0x178) from a fighter or one of his bones.
+= 0x14150C | Camera: shows the scripted way
+= 0x141A5C | Camera: which special case is it?
+Somebody falls out of the ring: looks at the other one. A throw begins: goes closer and to one side, by chance left or right.
+= 0x141C74 | Camera: where is this fighter?
+The body, or its middle while he throws, is thrown or flies.
+= 0x141E34 | Camera kind 3: follows the fight
+Looks between both and stands to the side. The further apart they are, the further away it goes. The place to change it for mods.
+= 0x1425FC | Camera: on which side of the fighters is it?
+= 0x1427F8 | Camera: changes the kind
+= 0x142830 | Camera: runs every picture
+By the kind: 0 controllers, 1 nothing, 2 script, 3 fight.
+= 0x1429BC | Camera: puts it into the view
+Goes there bit by bit (+0x54), or at once when the flag 0x10 is set.
+Shaking: the push at +0xF0 turns around and gets 20 percent smaller each time.
+= 0x142A9C | Camera: prints its values
+= 0x142BBC | Camera: asks for shaking
+Message 0x400 with number 2. Called for hits (strength from the power) and for steps and falls (strength from the weight).
+= 0x142C78 | Camera: axes for a scripted way
+From a fighter, a bone, or the middle between both.
+= 0x170DC0 | View: moves the eye around the target
+= 0x170FA0 | View: moves the target around the eye
+= 0x171184 | View: moves both
+= 0x17144C | View: prints its values
+= 0x171A48 | View: moves it with the controller
+= 0x171EB4 | View: moves it with the sticks
+= 0x17206C | View: sets eye and target
+= 0x17208C | View: goes a part of the way to a place
+= 0x172110 | View: goes a part of the way and zooms
+The angle of view grows with the distance: 20 degrees up to 150, 100 degrees from 450 on. It is at 0x1F41BC, 65536 = a full circle.

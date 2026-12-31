@@ -1,0 +1,19 @@
+# Part 20: the two controllers
+
+= 0x11EA78 | Controllers: gets them ready
+Each one has 0x40 bytes at 0x1F4C30: +0x00 step of getting ready (99 is ready), +0x04 is it plugged in, +0x06 kind, +0x08 held one picture before,
++0x0A held, +0x0C new, +0x0E let go, +0x10 new with repeating, +0x14 and +0x16 left stick, +0x18 and +0x1A right stick,
++0x1C and +0x1D strength of the small and the big motor, +0x28 how hard each of 12 buttons is pressed, +0x34 and +0x36 how long the motors still run.
+The fifth one at 0x1F4D30 holds all controllers together.
+Buttons: 1 L2, 2 R2, 4 L1, 8 R1, 0x10 triangle, 0x20 circle, 0x40 cross, 0x80 square, 0x100 select, 0x200 L3, 0x400 R3, 0x800 start,
+0x1000 up, 0x2000 right, 0x4000 down, 0x8000 left.
+= 0x11EB58 | Controllers: reads one
+Gets a new one ready first: sticks on, motors, pressure of the buttons. The sticks have to be moved about half before they count.
+Every picture it also sends the motors and lets their time run down.
+= 0x11F030 | Controllers: writes their values on the screen
+= 0x11F140 | Controllers: every picture
+Works out what is new, held and let go. A held button repeats after 16 pictures, then every 2.
+= 0x11F2DC | Controllers: ends them
+= 0x11F344 | Controllers: empties all values
+= 0x11F4AC | Vibration: switches it
+0 off, 1 on, 2 stops it now, 3 on and shakes shortly as an example.

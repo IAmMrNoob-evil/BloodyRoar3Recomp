@@ -1,0 +1,60 @@
+# Part 23: motions (animations) of the models
+
+= 0x1763C8 | Motion: works out how a curve goes through a key
+= 0x1765D8 | Motion: turns a curve into numbers that are fast to work with
+= 0x176708 | Motion: prepares all curves of a bone
+= 0x176874 | Motion: makes an empty set for a test
+= 0x176948 | Motion: adds a motion to the test set
+= 0x176AC8 | Motion: adds a curve to the test set
+= 0x176BF8 | Motion: adds a key to a smooth curve
+= 0x176C34 | Motion: adds a key to a straight curve
+= 0x176C6C | Motion: draws the way of a curve
+= 0x176D7C | Motion: builds the test motion, a circle with jumps by chance
+= 0x176FC8 | Motion test: starts it
+= 0x17718C | Motion test: its task
+= 0x177290 | Swinging value: first values
+= 0x1772B0 | Swinging value: one picture
+A value that swings after another one like on a spring.
+= 0x177368 | Motion: empty
+= 0x177378 | Player: makes one or more for a model
+A player (0x44 bytes): +0 bits (1 stands still, 2 ended, 4 left and right exchanged, 8 begins again at the end, 0x40 blending, 0x100 only some bones, 0x200 exchange left and right at the next motion), +0x08 one track of 0xA0 bytes for each bone, +0x10 time in seconds, +0x14 how much is added for each picture (1/60), +0x18 until when it blends, +0x20 the motion, +0x24 its number, +0x28 and +0x2C which bones are left and right, +0x3C its files.
+Change +0x14 for faster or slower motions.
+= 0x1774E8 | Player: gives it back
+= 0x177510 | Player: starts a motion by its number
+Looks through all files of the player. The last value is the time for blending from the pose before.
+= 0x1775C8 | Player: exchanges left and right now, if that was asked before
+= 0x1775FC | Player: starts a motion out of the files of another one
+= 0x1776C4 | Player: takes the state of another one
+= 0x177A34 | Players: take the states of others
+= 0x177ABC | Player: is there a motion with this number?
+= 0x177B34 | Player: sets the tables for left and right of a fighter, and switches of some bones
+= 0x177C1C | Motion file: gives a motion by its number
+= 0x177C68 | Player: starts a motion out of one file
+= 0x177D3C | Player: gets all tracks ready for the motion
+Connects every curve with its bone, and exchanges left and right if asked.
+= 0x1782F4 | Player: begins blending from the pose of now
+= 0x1785D4 | Player: first values of all tracks
+= 0x1786B0 | Pose: first values of all bones
+= 0x17879C | Pose: sets the first values again
+= 0x1787C4 | Motion: which key is the last one before a time?
+= 0x17882C | Motion: gives the time of a key
+= 0x178868 | Player: prints its values
+= 0x178B74 | Player: the pose of one bone at a time
+= 0x178E3C | Player: goes on for one picture
+Adds to the time, begins again at the end if it should, and works out place, size and direction of every bone.
+= 0x179400 | Track: works out its value at a time
+Between two keys, straight or smooth. While blending it goes from the old pose to the new one.
+= 0x1797F0 | Track: blends back to the rest pose, if the motion does not move it
+= 0x1798A0 | Motion: prints the names of the bits
+= 0x179934 | Motion files: gets the list ready
+= 0x1799B0 | Motion files: gives the list back
+= 0x1799FC | Motion files: gives all back
+= 0x179A84 | Motion files: gives all with a certain mark back
+= 0x179B44 | Motion files: gives one back
+= 0x179BE0 | Motion files: loads one from the disc
+NAME.mot. If it is loaded already, that one is given.
+= 0x179C78 | Motion files: prepares a loaded one
+= 0x179E04 | Motion files: puts one into the list
+= 0x179E98 | Motion files: finds one by its name
+= 0x179F18 | Motion files: prints the list
+= 0x179FC4 | Time: from seconds into the number of a picture

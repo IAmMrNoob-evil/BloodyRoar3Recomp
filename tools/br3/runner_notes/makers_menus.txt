@@ -1,0 +1,106 @@
+# Part 6: the makers' hidden menus and viewers
+
+= 0x1BB358 | Start menu: opens it and waits until it is closed
+Nothing in the game calls this any more. The menu itself is still complete.
+= 0x1BB3A8 | Start menu: starts its task
+= 0x1BB3F0 | Start menu: its task
+= 0x1BB580 | Start menu: its lines
+SYS MODE: which screen comes next (0x1F4218), the same numbers as in the main program at 0x1BADE0.
+SUB MODE: which test program (0x1F4219). COUNTRY (0x1F430E): 0 Japan, 1 USA, 2 Europe, 3 Asia; a change sets all options back.
+LANGUAGE (0x1F430F): 0 Japanese, 1 English. FILE MODE: 0 PC, 1 CD, 2 ROM. DEBUG (0x1F4B70): 0 to 99.
+= 0x1BBB2C | Debug pause: makes it
+The loop of the game (0x11CFE4 and after) opens it. It is not a task, because the tasks stand still during the pause.
+= 0x1BBB70 | Debug pause: runs it once
+Opens the menu that was chosen: display, camera, light, image, sound or movie, or prints the memory or the tasks.
+FILE has nothing behind it any more.
+= 0x1BBEB8 | Debug pause: its lines
+1 CONTINUE, 2 DISP, 3 CAMERA, 4 LIGHT, 5 IMAGE, 6 SOUND, 7 MOVIE, 8 MEMORY, 9 TASK, 10 FILE.
+MEMORY prints the map of the memory and TASK prints the list of tasks to the makers' computer.
+= 0x1BC058 | Display menu: starts its task
+= 0x1BC0B0 | Display menu: its task
+It is opened with 13 lines, so the lines 14 to 16 cannot be reached.
+Two shoulder buttons with up, down, left and right move the picture.
+= 0x1BC488 | Display menu: its lines
+Size of the picture, and what is drawn: bits 0 to 10 of 0x1F4B74 (fighters, field, gauge, effect, letters, shadow ...).
+MESS: which numbers of a fighter are printed (0x1F4B7C for player 1, 0x1F4B7E for player 2).
+TOUCH: bits A, D and B (0x1F4B80 and 0x1F4B82), shows the hit balls, the body shapes for hits and those for pushing.
+14 SLOW is slow motion, 15 and 16 are two switches for the end of a picture.
+= 0x1BD234 | Light menu: starts its task
+= 0x1BD28C | Light menu: its task
+= 0x1BDCA0 | Light menu: its lines
+Three lights at 0x1F4650, their colours at 0x1F46A0, light from all sides at 0x1F46D0 (three sets), colour of the fog at 0x1F4830,
+start and end of the fog at 0x1F4828 and 0x1F482C (the menu counts in hundreds), colour behind everything at 0x1F4310.
+= 0x1BE5EC | Camera menu: starts its task
+= 0x1BE644 | Camera menu: its task
+Opening it sets the flag at 0x1F4228 and tells all tasks message 0x400.
+= 0x1BE80C | Camera menu: its lines
+MODE (0x1F422C): 0 debug, 1 fixed, 2 move, 3 automatic. A new mode is told to all tasks with message 0x400.
+PRJ_ANG (0x1F41BC): how wide the camera sees.
+= 0x1BEB60 | Image viewer: starts its task
+= 0x1BEBB8 | Image viewer: its task
+Shows a piece of the memory of the graphics chip as a picture.
+= 0x1BEDC8 | Image viewer: its lines
+What to show, which place, which kind of pixels (PSM: 32, 24, 16, 8 or 4 bits) and how wide.
+= 0x1BF170 | Sound menu: opens it and waits until it is closed
+The main program opens it in mode 5 (SELECT), after the config menu.
+= 0x1BF22C | Sound menu: starts its task
+= 0x1BF284 | Sound menu: its task
+= 0x1BF3F0 | Sound menu: its lines
+Plays and stops music, sets the volumes, loads a set of sound effects (common, game, select, stages, fighters)
+and plays single sounds out of it. Good for finding the number of a sound.
+= 0x1BFE18 | Movie menu: opens it and waits until it is closed
+= 0x1BFED4 | Movie menu: starts its task
+= 0x1BFF2C | Movie menu: its task
+= 0x1C005C | Movie menu: its lines
+Line 1 plays from the disc, line 2 from the makers' computer. The cross button starts the movie.
+0 HUDSONCI, 1 OP, 2 BR, 3 END, 4 IPLOGO, 5 DMLOGO.
+= 0x1C0258 | Viewers: loads one model with its motion and starts its task
+Parameters: name of the model, name of the motion, kind of model, 1 = play the motion.
+= 0x1C047C | Viewers: loads a stage and starts its task
+= 0x1C0580 | Viewers: loads a fighter as player 1 or 2 and starts its task
+Player 1 stands at -75 and player 2 at +75.
+= 0x1C08D0 | Viewers: the task of a shown model
+Message 0 draws it, 1 ends it, 0x40000 starts another motion, 0x80000 takes over the speed and the switches of the menu.
+= 0x1C0B78 | Makes the name of a file for a model, a motion or a stage
+Parameters: where the name goes, kind (0 CMN, 1 CHR, 2 STG, 3 CHR again), number of the fighter or stage, number of
+the folder, number of the file, the ending. Fighters 0 to 14 have names (table at 0x1F8DE0), others are numbers.
+= 0x1C0D0C | Viewers: first values for the viewer menu
+= 0x1C0D30 | Viewer menu: opens it and waits until it is closed
+Parameter: 0 for the model and texture viewers, 1 for the motion viewer, which has one line more.
+= 0x1C0DEC | Viewer menu: starts its task
+= 0x1C0E44 | Viewer menu: its task
+Puts the choice at 0x1F4B9C when the menu is closed.
+= 0x1C0FF4 | Viewer menu: its lines
+CLASS (common, fighter, stage), TYPE, BODY, NO, and MTYPE for the motion viewer. The name of the file is shown below.
+= 0x1C131C | Game viewer: first values
+Parameters: stage, fighter of player 1, fighter of player 2.
+= 0x1C1388 | Game viewer menu: opens it and waits until it is closed
+= 0x1C1444 | Game viewer menu: starts its task
+= 0x1C148C | Game viewer menu: its task
+Puts everything at 0x1F4B84 to 0x1F4BAE and into the options when the menu is closed.
+= 0x1C173C | Game viewer menu: its lines
+Both players: fighter, body, life, computer level and mode. Then stage, difficulty, time, rounds, sound, walls, blood,
+and the numbers for escape key, escape time, escape auto, escape cancel and hyper cancel.
+= 0x1C1F78 | Model viewer
+= 0x1C21EC | Motion viewer
+= 0x1C2478 | Viewers: an old one that shows a stage with two fighters
+Nothing calls it any more.
+= 0x1C26AC | Texture viewer: loads the textures and starts its task
+= 0x1C2780 | Texture viewer: its task
+Left and right choose the texture, the sticks move it and change its size, and two buttons put all back.
+= 0x1C2C0C | Texture viewer
+= 0x1C2E48 | Config menu: opens it and waits until it is closed
+The main program opens it in mode 5 (SELECT).
+= 0x1C2F04 | Config menu: starts its task
+= 0x1C2F4C | Config menu: its task
+Takes the options when it opens and puts them back when it is closed.
+= 0x1C3150 | Config menu: its lines
+1 DIFFICULTY, 2 ATTACK LEVEL, 3 TIME LIMIT, 4 MATCH POINT, 5 BLOOD LEVEL, 6 1PMODE, 7 2PMODE, 8 SOUND, 9 WALL,
+10 PLAY DATA (the cross button prints it), 11 COUNTRY (sets all options back), 12 DEBUG, 13 STG MAX (number of stages in arcade).
+WALL says when a wall can break. The names are the makers' own; what each one does is not checked yet.
+= 0x1C37A8 | File menu: opens it and waits until it is closed
+Nothing opens the file menu any more.
+= 0x1C3864 | File menu: starts its task
+= 0x1C38BC | File menu: its task
+= 0x1C39D4 | File menu: its lines
+Shows memory as numbers, and prints, writes or loads the table of the file cache.

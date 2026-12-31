@@ -1,0 +1,114 @@
+# Part 5: memory card
+# The functions called at 0x1E4240 to 0x1E52E0 are Sony's memory card library.
+
+= 0x1C5370 | Memory card: makes the full path of a file
+Slash, folder of the save, slash, name. Kept at 0x2113F8; the folder is at 0x2117F8.
+= 0x1C53F4 | Memory card: waits until the card is done
+Meanwhile the game goes on: it runs the function at 0x20E010 (0x1C5C08) again and again. Result of the card below 0 = error.
+= 0x1C5440 | Memory card: starts the library
+Parameters: port, slot, function that runs while waiting.
+= 0x1C5464 | Memory card: formats it
+= 0x1C548C | Memory card: takes the format off again
+Nothing in the game calls this.
+= 0x1C54B4 | Memory card: is it still the same card?
+0 = yes. Below -10 = no card.
+= 0x1C54F0 | Memory card: kind of card and free space
+-2 = not formatted.
+= 0x1C5578 | Memory card: is there a folder with this name?
+= 0x1C5628 | Memory card: goes into a folder
+0 = done, -4 = it is not there.
+= 0x1C56B8 | Memory card: writes a new file
+= 0x1C574C | Memory card: makes the save folder with its icons
+Folder, icon.sys and three icons.
+= 0x1C5864 | Memory card: reads a file
+Result: how many bytes, below 0 = error.
+= 0x1C5930 | Memory card: writes a file
+= 0x1C5A18 | Memory card: deletes a file
+= 0x1C5A5C | Memory card: deletes a folder with everything in it
+= 0x1C5BB0 | Memory card: name of the save folder
+BASLUS-20212 and file1, file2 or file3. The game itself only uses file1.
+= 0x1C5C08 | Memory card: runs one picture of the game while waiting
+= 0x1C5C2C | Memory card: loads the three icons
+cmn/view00.ico, copy00.ico and del00.ico.
+= 0x1C5CBC | Memory card: gives the memory of the icons back
+= 0x1C5D10 | Memory card: makes icon.sys
+Title, colours and lamps of the save in the PlayStation's browser.
+= 0x1C5F44 | Memory card: writes a message
+Parameter: number of the message.
+0: [Yes] No
+1: Yes [No]
+2: now checking
+3: no card
+4: how much is free
+5: not formatted
+8: now loading
+9: loaded
+10: loading failed
+11: now saving
+12: saved
+13: saving failed
+14,36: now formatting
+15,37: formatted
+16,38: formatting failed
+17: no saved game found
+18,39: do you want to format?
+19,43: overwrite the old save?
+20: not enough space (137 KB are needed)
+21: save OK?
+22: load OK?
+23: [Continue] Cancel
+24: Continue [Cancel]
+25: now saving, short
+26: now loading, short
+27,28: no card, a save needs 137 KB
+29,30: not formatted, a save needs 137 KB
+31,32: not enough space, a save needs 137 KB
+33: no saved game found, a save needs 137 KB
+34: [Continue] Retry
+35: Continue [Retry]
+40: exchange the card
+41: exchange the card and retry, or continue
+42: the card was exchanged
+= 0x1C639C | Memory card, load: starts its task
+= 0x1C6408 | Memory card, load: its task
+Asks first, then reads the save (0x710 bytes) and unpacks it (0x12D3E8).
+= 0x1C6770 | Memory card, load at the start: starts its task
+Note: it looks for the wrong task (0x1C6408) when it checks if it is already running.
+= 0x1C67D8 | Memory card, load at the start: its task
+The same without a question.
+= 0x1C69EC | Memory card, save: starts its task
+= 0x1C6A58 | Memory card, save: its task
+Asks first. Makes the folder when it is not there, asks before it overwrites an old save.
+= 0x1C6DF4 | Memory card, save by itself: starts its task
+= 0x1C6E5C | Memory card, save by itself: its task
+The same without questions.
+= 0x1C70D4 | Memory card, delete: starts its task
+= 0x1C7140 | Memory card, delete: its task
+= 0x1C7268 | Memory card, format: starts its task
+= 0x1C72D4 | Memory card, format: its task
+= 0x1C74EC | Memory card, format before saving by itself: starts its task
+= 0x1C7558 | Memory card, format before saving by itself: its task
+= 0x1C7770 | Memory card, take the format off: empty
+= 0x1C7780 | Memory card: starts something
+Second parameter: 0 delete, 1 load, 2 save, 3 format, 4 take the format off (empty), 5 load at the start, 6 save by itself.
+= 0x1C77EC | Memory card: its main task
+Finds out if there is a card, if it is formatted and has room (139 KB free), tells the player, and then starts the right task.
+0: delete
+1: load
+2: save
+3: format
+4: take the format off
+5: load at the start
+6: save by itself
+= 0x1C801C | Memory card: takes the message away
+= 0x1C8060 | Memory card: shows a message
+Parameters: 0, number of the message, for how many pictures (-1 = until it is taken away), kind (see 0x1C80DC).
+= 0x1C80DC | Memory card: a message, its task
+Kinds: 0 only text, 1 Yes or No, 2 Continue or Cancel, 3 text without a fixed place, 4 Continue or Retry.
+Answer at 0x1F4220: 0 No or Cancel or Retry, 1 Yes or Continue, 2 went back with triangle, -1 no answer yet.
+= 0x1C8450 | Makers' memory card menu: opens it and waits until it is closed
+= 0x1C850C | Makers' memory card menu: starts its task
+= 0x1C8554 | Makers' memory card menu: its task
+= 0x1C8698 | Makers' memory card menu: its lines
+AUTO SAVE, LOAD, SAVE, DELETE, FORMAT, UNFORMAT, FULL SAVE. SAVE also writes the makers' mark (0x12D3AC).
+UNFORMAT and FULL SAVE do nothing any more.

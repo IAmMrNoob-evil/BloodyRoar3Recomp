@@ -1,0 +1,116 @@
+# Part 7: the makers' test programs
+
+= 0x165E40 | Move editor: sets everything back
+It lets the makers change the numbers in the script of a move while the fight is paused, and writes the changed commands into text files
+on their computer (host0:seq\chr\ali\edit\edit001.txt and so on). It shows the makers' own names of the script commands.
+Flags at 0x1F67B4: 1 works on a move, 0x80 works on the camera, 0x10 shows only, 0x20 shows the move that runs, 0x40 has read it, 2 file is open, 4 wrote something, 8 not saved.
+= 0x165EAC | Move editor: starts it for one fighter
+= 0x165F20 | Move editor: starts to work on a move
+Parameter: number of the move.
+= 0x165FD0 | Move editor: clears flags
+= 0x165FEC | Move editor: turns flags around
+= 0x166014 | Move editor: marks a command, 1 = changed
+= 0x166034 | Move editor: takes a mark away
+= 0x16605C | Move editor: does a command have this mark?
+= 0x166078 | Move editor: does it work on this fighter and this move?
+= 0x1660D0 | Move editor: does it work on the camera of this fighter?
+= 0x16610C | Move editor: number of a command in its list
+Puts it into the list (0x1F67C8, up to 256) when it is new.
+= 0x16622C | Move editor: is it only showing?
+= 0x16625C | Move editor: a new animation began
+= 0x1662B0 | Move editor: remembers which move is running
+= 0x166350 | Move editor: waits a few pictures
+= 0x16639C | Move editor: starts writing at a place on the screen
+= 0x166410 | Move editor: writes again where it was before
+= 0x166458 | Move editor: writes the collected text on the screen
+= 0x166548 | Move editor: collects a line of text
+= 0x16658C | Move editor: runs until cross is pressed
+= 0x1665D0 | Move editor: opens the text file
+editcam.txt for the camera, edit and the number of the move for a move.
+= 0x166944 | Move editor: is the file being written? which line?
+= 0x1669C0 | Move editor: writes a line into the file
+Changed lines get a mark.
+= 0x166A48 | Move editor: closes the file
+= 0x166AEC | Move editor: command anm_atktouch
+Two numbers, the second is shown times 100 / 256 (LCM). The functions below work the same way: left and right choose a number,
+with circle held they change it, triangle takes the old values back, cross goes on.
+= 0x166EA0 | Move editor: command anm_atktouchofs
+= 0x1675E0 | Move editor: commands anm_atktime and anm_atktimeNext
+From which picture to which picture the attack hits.
+= 0x16797C | Move editor: commands anm_atkpow, anm_atkpow2, anm_atkpow3, anm_atkaddpow, anm_atkaddpowG
+Power of the attack.
+= 0x167F60 | Move editor: command cam_setCAMROTI
+= 0x16839C | Move editor: command cam_setTARROTI
+= 0x1687D4 | Move editor: command cam_moveCAMI
+= 0x168BF0 | Move editor: command cam_moveTARI
+= 0x169008 | Move editor: command act_reversal
+= 0x1693E0 | Move editor: commands br2_braH, braB, braTH, braTB, bra, braeq, brane
+Jumps in the script that ask for human or beast, of the fighter himself or (T) of the opponent. They come from Bloody Roar 2.
+0: br2_braH
+1: br2_braB
+2: br2_braTH
+3: br2_braTB
+4: br2_bra
+5: br2_braeq
+6: br2_brane
+= 0x1696B4 | Move editor: commands for sounds
+0: anm_se
+1: anm_sedmg
+2: anm_setsedmg
+3: anm_seatk
+4: anm_seatkdelay
+5: anm_sedash
+6: anm_sekuzu
+7: anm_sekabehit
+8: anm_setakeon
+9: anm_sebound
+10: anm_sedelay
+11: anm_sevoice
+= 0x1699D0 | Move editor: command br2_zan
+Four numbers; it is the trail behind a limb.
+= 0x169AC8 | Move editor: commands for the flags of a move
+Only when the script changes the flags at +0x134 of the fighter.
+= 0x169B58 | Move editor: commands anm_setKF, anm_clrKF, anm_andKF, anm_orKF, anm_xorKF
+The 32 flags are at +0x134 of the fighter. Their names, from bit 0 on:
+0 REPLAY, 1 BDRIVE, 2 2, 3 POW_W, 4 POW_M, 5 POW_S, 6 LOW, 7 MIDDLE
+8 HIGH, 9 PUNCH, A KICK, B THROW, C OIUCHI, D SPECIAL, E NOGUARD, F TDOWN
+10 COUNTER, 11 BREAK, 12 COMBO, 13 DOWN, 14 YORO, 15 BUTT, 16 UKI, 17 FURI
+18 KORO, 19 REACH_L, 1A TATA, 1B HENSIN, 1C BEAST, 1D FREEZE, 1E CANCEL, 1F ATKCAN
+
+= 0x1801B4 | SHIBA: choice of the test
+Normal test, face editor, move editor, table editor for the change into a beast.
+= 0x180460 | SHIBA: main program
+Nothing in the game calls this any more.
+= 0x18070C | SHIBA: measures the speed of the machine
+Nothing in the game calls this.
+= 0x1808B8 | SHIBA: normal test
+Two fighters. Also shows them as lines, without textures, without fog and so on.
+= 0x180F0C | Face editor: starts its task
+= 0x180F64 | Face editor: draws its texts
+= 0x181898 | Face editor: changes, loads and saves
+Turns 13 bones of the face. Files chr/ali/face000.bin and so on: 16 faces for each fighter.
+= 0x182E74 | Face editor: its task
+= 0x183198 | SHIBA: face editor, the screen
+= 0x183480 | SHIBA: move editor, the screen
+= 0x1839BC | Beast table editor: draws its texts
+The table of a fighter: LIFE, then for human, beast level 1, beast level 2 and super beast each: FLAG, L_RECV (how fast life comes back),
+WEIGHT, M_SPD (speed), POWER, DAMAGE. The last three are 256 = 100 %.
+Flags: 0x10 RAVE, 0x20 GRDCAN, 0x40 NDMGCAN, 0x80 SDMGCAN.
+= 0x183F6C | Beast table editor: changes the table
+The table is where 0x1F54F4 +0x38 points to, 25 numbers: life, then 4 times 6.
+= 0x1843B8 | SHIBA: beast table editor, the screen
+
+= 0x18E700 | SAHO: main program
+Shows all fighters by script. Nothing in the game calls this any more.
+= 0x18EA1C | SAHO: test view, first values
+= 0x18EB48 | SAHO: test view, matrix
+= 0x18EC18 | SAHO: test view, moving it with the controller
+= 0x18EE2C | SAHO: draws a test shape
+= 0x18F368 | SAHO: makes something bigger or smaller
+= 0x18F3C4 | SAHO: loads a test picture
+From '../saho/data/zou_all.ti'.
+= 0x18F510 | Draws a triangle in one colour
+The only function of this file that the game itself uses (0x155288, script command group 0x1C).
+= 0x18F948 | SAHO: saves the picture on the screen as image.bmp on the makers' computer
+= 0x18FB58 | SAHO: puts a picture for the graphics chip into the drawing list
+= 0x18FD44 | SAHO: saves both pictures of the screen as image.rgba on the makers' computer

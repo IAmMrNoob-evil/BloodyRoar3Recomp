@@ -1,0 +1,166 @@
+# Part 3: main program and game modes
+
+= 0x12A1F8 | Match: empty, called at the start of the program
+= 0x12A210 | Match: empty
+= 0x12A218 | Shuffles a list
+Parameters: list of 2-byte numbers, how many.
+= 0x12A2B4 | Order of opponents: empties one entry
+= 0x12A2CC | Order of opponents: makes it
+A list at 0x1F52D4, 0xC bytes for each fight: +0 flags (1 first, 2 last, 4 final, 0x40 special stage), +4 stage, +6 fighter, +8 strength.
+Stages and fighters are shuffled (lists 0x1F5150 and 0x1F5170). The last fight is always Xion (9) on stage 9, the one before it is on stage 8.
+After the last comes the special stage with Uranus (14). Strength: table 0x1F5188, 0x20 bytes for each difficulty, times 16.
+How many fights: 0x1F52B6 (9).
+= 0x12A538 | Order of opponents: takes over the current fight
+Number of the fight at 0x1F52BA. Sets the stage (0x1F52B8), the opponent (0x1F52AE) and the costume (0x1F52B0).
+= 0x12A59C | Order of opponents: goes to the next fight
+Result 1 = that was the last one. Survival mixes a new list when the old one is used up, up to 1000 fights.
+Hidden fights in arcade, both only with a single coin: Kohryu (13) comes as 5th opponent when the first 4 fights were won
+without losing a round (+0x48 of the player). The special stage with Uranus comes when the player has won every stage (+0x40).
+= 0x12A894 | Strength of the computer: takes it from the order of opponents
+= 0x12A8AC | Strength of the computer: new value for the next round
+In survival it is the number of the fight times 12. Always 0 to 255, kept at 0x1F52BE.
+= 0x12A95C | Strength of the computer: adds something
+A continue takes 20 away.
+= 0x12A9A8 | Match: starts its tasks
+0 starts the task that decides (0x12C3B4) and the one that draws (0x12C568). 1 sets the game kind to 0. 2 sets everything back.
+= 0x12AA48 | Options: puts the rules of the fight into effect
+Time (0x1F52C4), rounds to win (0x1F52C2), walls, blood, and the life of all in percent (0x1F52B4).
+The table is for the attack level, a weaker attack is made by more life:
+0: 125
+1: 115
+2: 105
+3: 100
+4: 95
+5: 90
+6: 85
+7: 80
+= 0x12ABD8 | Makers' settings: puts them into effect for a test fight
+= 0x12AC2C | Match: sets everything back
+0x1F5294 is the kind of game: 0 none, 1 title and demo, 2 arcade, 3 versus, 4 practice, 5 survival, 6 CPU battle.
+0x1F5292 is what is going on: 0 nothing, 1 question about continue, 2 game over, 3 fight, 4 and 6 select screen, 5 other, 7 ending.
+The players are at 0x1F5394, 0x58 bytes for each of 4: +0 flags, +4 number, +6 state (0 not playing, 1 joins, 2 plays, 3 continue?, 4 game over),
++0xA fighter, +0xC costume, +0x10 coins used, +0x14 time, +0x18 countdown, +0x2C life in percent, +0x38 wins in a row, +0x40 stages,
++0x4C continues, +0x50 time for the ranking.
+= 0x12AD84 | Match: starts a new game
+Rules, players, order of opponents, first fight.
+= 0x12AEDC | Match: makes the fighters
+A person gets his chosen fighter, the computer the current opponent. The same fighter twice gets another costume.
+The computer has a chance of 1 in 8 for costume 2.
+= 0x12B150 | Match: gives the fighter with this number
+From 0x1F54F8.
+= 0x12B168 | Ranking: starts the name entry if the result is good enough
+Parameter: 0 arcade, 1 versus, 2 survival. Result: the place, or -1.
+= 0x12B260 | Ranking: writes the entry with its name
+In arcade also into the versus ranking.
+= 0x12B41C | Ranking: starts the ranking screen
+= 0x12B460 | Ending: two computer fighters behind the ranking
+On a random stage. Both are the fighter of the player, in two costumes.
+= 0x12B568 | Story of the fighter before the first fight
+Only in arcade, with one player who used no more than one coin. It is in the same script as the ending: 'isshiki/ending/ending'.
+= 0x12B668 | Ending: shows the ending of the fighter
+= 0x12B704 | Ending: plays the movie END.PSS
+= 0x12B764 | Ending: starts the right one
+Survival has no ending, it goes on to the ranking at once.
+= 0x12B7A8 | Match: remembers that a movie is shown
+0x1F5296 is what is on the screen: 1 logo, 2 title, 3 demo, 4 game, 5 ranking after the game, 7 movie.
+= 0x12B7B8 | Match: a player joins
+On the title it starts a new game, in a fight or at the question about continue it goes to the select screen.
+= 0x12B8AC | Match: opens the select screen
+Script 'isshiki/select/select'.
+= 0x12B930 | Match: sets 0x1F5292 to 5
+Nothing in the game calls this.
+= 0x12B964 | Match: starts the fight
+= 0x12B9E4 | Match: starts the question about continue
+= 0x12BA5C | Match: game over
+= 0x12BB34 | Match: next fight, or the ending after the last one
+= 0x12BBF0 | Match: ends the game, back to the title
+= 0x12BC8C | Match: takes all players out
+= 0x12BD3C | Match: is this the final stage?
+= 0x12BD8C | Match: is this the special stage?
+= 0x12BDBC | Match: was that the last fight?
+= 0x12BE24 | Match: how many people are playing
+With 1 it also counts those at the question about continue.
+= 0x12BE94 | Match: how many are at the question about continue
+= 0x12BEEC | Match: the number of the countdown for continue
+The countdown runs from 780, 78 for one number.
+= 0x12BF58 | Match: starts the countdown for continue
+= 0x12C014 | Match: clears the flag 0x40 of all players
+= 0x12C064 | Match: how many joined or are playing
+= 0x12C0C8 | Match: longest playing time (+0x50 minus +0x54) of all players
+= 0x12C154 | Match: hides or shows the texts of the players
+= 0x12C1C8 | Match: marks who came first
+= 0x12C290 | Match: does somebody want to skip this?
+START, or also cross.
+= 0x12C390 | Match: tells its tasks something
+Message 2 with a number at 0x1F528C: 0 set back, 3 go on to the next step, 4 back to the title, 5 hide the texts.
+= 0x12C3B4 | Match: the task that decides
+Every picture: looks at the players and goes on to the next step when one was asked for.
+= 0x12C568 | Match: the task that draws
+Fades, the pause, and the texts of the players (PRESS START, CREDIT and so on).
+= 0x12C6C8 | Fade: draws it
+= 0x12C8F0 | Fade: starts one
+Parameters: kind and number of pictures. 1 out of black, -1 to black, 2 out of white, -2 to white. The state is at 0x1F4270.
+= 0x12C908 | Match: empty
+= 0x12C914 | Fade: is one still running?
+= 0x12C940 | Match: adds up the buttons of all who play
+Into 0x1F4D3A, 0x1F4D3C and 0x1F4D40.
+= 0x12CA78 | Match: runs the pause
+= 0x12CB04 | Match: does the next step
+Waits until loading and fading are done. After a fight comes the next one, after the last one the ending, the movie, the ranking and the title.
+= 0x12CCFC | Match: counts the pictures and asks for the next step
+
+= 0x16A258 | Viewers: starts the camera
+= 0x16A310 | Viewers: the camera, its task
+Controller 1 and 2 move it, 0x171EB4 and 0x171A48 do that. Message 0x10000 sets the place, 0x20000 the point it looks at.
+= 0x16A608 | Viewers: starts a model with a motion
+Parameters: name of the model, flags (0xF00 = whose motions: 0 Alice, 0x100 Bakuryu ... 0xB00 Yugo).
+= 0x16A9A8 | Viewers: a model with a motion, its task
+= 0x16AD40 | Viewers: starts an empty point
+Nothing in the game calls this.
+= 0x16ADF0 | Viewers: an empty point, its task
+= 0x16AF6C | Viewers: starts the drawing of the helpers
+= 0x16AF98 | Viewers: drawing of the helpers, its task
+The makers' switches at 0x1F4B74 say what is shown for each model (0x170594). Also draws the two time bars when the makers' switches say so.
+= 0x16B0AC | Motion viewer: turns a direction into angles
+= 0x16B14C | Motion viewer: turns angles into a direction
+= 0x16B208 | Motion viewer: starts it
+= 0x16B238 | Motion viewer: its task
+A text menu with 13 lines. SELECT changes how much is shown.
+= 0x16B454 | Motion viewer: its lines
+Model, bone, place, size, turn, then the motion: number, loop, backwards, move, speed (100 = normal), lock.
+= 0x16BF58 | Test shapes: makes a cube, a floor, a ball, a cylinder and a cone
+Nothing in the game calls this.
+= 0x16C070 | Screen: the makers' game viewer
+Two fighters as chosen in the makers' settings (0x1F4B84 to 0x1F4B9A), with the motion viewer.
+= 0x16C2C4 | Screen: memory card
+Parameter 5 loads at the start, 6 saves by itself (only if something changed and AUTO SAVE is on).
+= 0x16C568 | Screen: legal text at the start
+Parameter 0: Hudson, Eighting and Activision for 360 pictures. Other: Virgin (Europe).
+= 0x16CA70 | Screen: company logo
+Nothing in the game calls this.
+= 0x16CD00 | Screen: notice
+Nothing in the game calls this.
+= 0x16CF4C | Screen: title
+Script 'isshiki/title/title'.
+= 0x16D168 | Screen: demo
+Two random fighters on a random stage. Fighters 1 to 10, one more for each hidden fighter that is unlocked.
+= 0x16D4CC | Screen: the game itself
+Loads what is needed and opens the select screen. From there the match task (0x12C3B4) decides.
+= 0x16D714 | Viewers: background colour and drawing
+= 0x16D768 | View: first values
+Place of the camera, the point it looks at, three lamps with their colours.
+= 0x16D8F0 | View: works out the matrices for this picture
+= 0x16DA0C | Viewers: empty
+
+= 0x1BADE0 | Main program
+Starts everything, then runs one screen after the other. The number of the screen is at 0x1F4218:
+0 debug start, 1 start (memory card, company movies, legal text), 2 opening movie, 3 title, 4 demo, 5 select (the makers' menus), 6 the game,
+7 and 8 watch, 9 test (which one: 0x1F4219), 10 end.
+The normal way is 1, 2, 3, 4, 2 ... and 6 when the player starts.
+= 0x1BB208 | Options: puts them into effect
+Rules of the fight, vibration of the controllers (+0x46), volumes (+0xA and +0xC), stereo (+6).
+= 0x1BB24C | Options: first values
+The options are at 0x1F4BB0: difficulty +4, stereo +6, volumes +8 +0xA +0xC, auto save +0x1C, attack level +0x30, rounds to win +0x32,
+time +0x34, sound +0x36, walls +0x38, blood +0x3A, mode of the players +0x3C to +0x42, vibration +0x46.
+= 0x1BB310 | Makers' settings: first values
+They are at 0x1F4B70. +8 is the row of switches for what is drawn, 0x3D5 at the start.

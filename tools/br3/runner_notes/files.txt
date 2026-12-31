@@ -1,0 +1,81 @@
+# Part 19: files and the disc
+
+= 0x119B48 | Files: from where they are read
+Empties the table of files first. 1 is the disc, 0 the makers' PC (host0:data/). The game always uses 1.
+= 0x119B7C | Files: sets from where they are read
+= 0x119BE8 | Files: from where are they read?
+= 0x119BF0 | Files: loads one to a place in memory (F_Load)
+= 0x119C48 | Files: loads one from the makers' PC
+= 0x119D78 | Files: loads a part of one (F_LoadSize)
+Only from the makers' PC.
+= 0x119DB0 | Files: loads a part of one from the makers' PC
+= 0x119EB4 | Files: writes one (F_Save)
+Only to the makers' PC.
+= 0x119EEC | Files: writes one to the makers' PC
+= 0x11A000 | Files: gets memory and loads one from the makers' PC (F_PCLoadMalloc)
+= 0x11A09C | Files: gets memory and loads one (F_LoadMalloc)
+The usual way to load something. Gives the place in memory, or 0 if the file is missing or the memory is full.
+= 0x11A124 | Files: gets memory and loads one, at a place that can be divided by 64 (F_LoadMalloc64)
+Models are loaded this way.
+= 0x11A1AC | Files: gets memory from the other end and loads one (F_LoadMallocB)
+= 0x11A248 | Files: gets memory and loads one, without looking into the table
+For the table itself.
+= 0x11A304 | Files: gets memory, loads one and also gives its size
+Scripts are loaded this way.
+= 0x11A3C0 | Files: is there one with this name? (F_IsFile)
+0 is yes, below 0 is no.
+= 0x11A448 | Files: is there one with this name on the makers' PC?
+= 0x11A4DC | Files: size of one, made bigger to whole pieces of the disc (F_GetLength)
+Gives 0 if the file is not in the table.
+= 0x11A56C | Files: size of one, without looking into the table (F_GetLengthNoCache)
+= 0x11A5C4 | Files: size of one on the makers' PC
+= 0x11A68C | Files: exact size of one (F_GetLength2)
+= 0x11A71C | Files: where one begins on the disc
+Counted in pieces of 2048 bytes. The music needs it.
+= 0x11A760 | File table: gets it ready
+First value: how many files. Second: room for the names. The game takes 0x500 files and 0x5000 letters, so more new files than that need bigger values in 0x1BADE0.
+The table is at 0x20E4E8, 12 bytes for each file: name, place, size.
+= 0x11A884 | File table: gives it back
+= 0x11A8DC | File table: empties it
+= 0x11A968 | File table: puts one file into it
+Looks it up on the disc. The music files STR/M01.PCM and so on come in this way.
+= 0x11ABE0 | File table: puts a list of files into it
+= 0x11AC34 | File table: puts one file into it, with place and size from IMAGE00.TBL
+= 0x11AE40 | File table: how many are in it
+= 0x11AE64 | File table: finds a file by its name
+Big and small letters are the same. When the game reads from the disc, a file that is not in the table is not found at all.
+So a new file has to be put into IMAGE00.TBL and IMAGE00.DAT, or into the table with 0x11A968.
+= 0x11AF3C | File table: where a file begins
+= 0x11AF58 | File table: size of a file, made bigger to whole pieces of the disc
+= 0x11AF84 | File table: exact size of a file
+= 0x11AFA0 | File table: reads IMAGE00.TBL
+IMAGE00.DAT holds nearly all files of the game one after the other, IMAGE00.TBL says where each one is.
+= 0x11B09C | File table: empty
+= 0x11B0A4 | File table: takes over all files of IMAGE00.TBL
+In the TBL: +4 how many files, +8 where the list begins. 12 bytes for each file: where its name is, where it begins in the DAT, its size.
+= 0x11B160 | File table: empty
+= 0x11B168 | File table: empty
+= 0x11B170 | File table: empty
+= 0x11B180 | File table: empty
+= 0x11B188 | File table: takes one file out
+= 0x11B2D0 | File table: takes all files of a TBL out
+= 0x11B380 | File table: reads a TBL and takes its files out
+= 0x11B3E8 | Disc: shows the next picture while the game waits for the disc
+= 0x11B4CC | Disc: gets it ready
+= 0x11B50C | Disc: turns a name into one of the disc
+Big letters, \ in place of /, and ;1 at the end.
+= 0x11B5C0 | Disc: how many pieces of 2048 bytes
+= 0x11B5D4 | Disc: waits some pictures
+= 0x11B620 | Disc: reads from a place
+Tries again until it works. Stops the music first if something went wrong.
+= 0x11B76C | Disc: reads a file by its name
+= 0x11B95C | Disc: loads a file
+Stops the music, because the disc can only be read at one place.
+= 0x11BA08 | Disc: is there a file with this name?
+= 0x11BA7C | Disc: size of a file
+= 0x11BB90 | Disc: place and size of a file
+= 0x11BCAC | Disc: prints which command is done
+= 0x11BD88 | Program: starts another program from the disc
+Without a name it starts the one whose name is at 0x1F3F58.
+= 0x11BE2C | System: starts everything
+Loads the programs of the second processor (memory card, controllers), then gets controllers, math units, drawing and transfers ready.

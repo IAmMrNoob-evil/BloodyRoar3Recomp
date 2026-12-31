@@ -1,0 +1,45 @@
+# Part 25: does one thing touch another? Hit balls, bodies, walls and the floor
+
+= 0x125B68 | Shapes: gets the lists ready
+The lists are at 0x1F5090, 0x18 bytes each. Number 7 (0x1F5138) is for hair and clothes.
+= 0x125BA8 | Shapes: makes a group, at the beginning of a list
+A group: +0x30 what kind it is, +0x34 how many shapes, +0x3C the shapes, 0x40 bytes each.
+A shape: +0 bits (1 switched off, 2 not tied to a bone, 4 ball, 8 line with thickness, 0x10 and 0x20 box, 0x40 and 0x80 plane, 0x100 surface, 0x200 cylinder), +4 its bone, +0x10 direction and depth of the last touch, +0x20 place, +0x2C thickness.
+= 0x125CDC | Shapes: makes a group, at the end of a list
+= 0x125E14 | Shapes: gives a group back
+= 0x125E60 | Shapes: switches a group on or off
+1 is on, 0 is off, 2 forgets all its shapes.
+= 0x125F58 | Shapes: ties a group to the bones of a model
+= 0x1260B0 | Shapes: puts a group into a list
+= 0x126100 | Shapes: takes a group out of its list
+= 0x126130 | Shapes: draws a group
+= 0x1264FC | Shapes: draws a whole list
+The setting TOUCH of the makers uses this.
+= 0x12663C | Shapes: prints a group
+= 0x126858 | Shapes: prints a whole list
+= 0x126900 | Shapes: the deepest touch of the last test
+Remembers which shape it was.
+= 0x12698C | Shapes: pushes a place out of everything it touches
+= 0x126A7C | Shapes: puts a place onto the side of the box that was touched
+= 0x126B94 | Shapes: which touched one is the nearest?
+= 0x126D18 | Shapes: how far is the nearest floor?
+Looks only at tops and bottoms of the boxes that were touched. The height of the floor (0x145998) comes from here.
+= 0x126EA4 | Shapes: distance of a shape from the line of sight
+= 0x126FD8 | Shapes: does this shape touch something of a list?
+Gives all groups that are touched, tied together. The kinds that count are chosen with bits.
+= 0x12711C | Shapes: does this single shape touch something of a list?
+= 0x127210 | Shapes: does this shape touch that group?
+= 0x1272B0 | Shapes: one shape against a group
+Chooses one of the functions below. A plane, surface or cylinder is never tested, although the makers planned them.
+= 0x127580 | Shapes: ball against ball
+= 0x1276CC | Shapes: ball against box
+= 0x127FE0 | Shapes: ball against the second kind of box
+= 0x1283A4 | Shapes: thick line against ball or thick line
+= 0x128734 | Shapes: thick line against thick line
+Nothing calls it directly.
+= 0x128B7C | Shapes: line against box
+= 0x1295B0 | Shapes: line against the second kind of box
+= 0x129F10 | Shapes: direction of the box's side that was touched
+= 0x12A060 | Shapes: the same, turned around
+= 0x12A0A0 | Shapes: puts a place onto the touched side of a box
+= 0x12A1D8 | Shapes: the same for the second kind of box

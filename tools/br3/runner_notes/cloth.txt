@@ -1,0 +1,53 @@
+# Part 24: hair, clothes, tails and other things that swing (the makers called it Hira)
+
+= 0x184630 | Cloth: one bone follows other bones by a formula
+Reads a small table: this part of a direction of that bone, as angle or place, times a number, and adds it up. For skirts that move with the legs, for example.
+= 0x18A124 | Cloth: sets where a bone rests, or its speed
+0 rest direction (+0x50), 1 speed (+0x40), 2 and 3 the same from angles in degrees.
+= 0x18A214 | Cloth: sets one of the seven numbers of a bone
++0x14 pull downwards, +0x18 how much of its speed it keeps, +0x1C how strongly it goes back to rest, +0x20 how much the wind moves it, +0x24 a factor that is not clear yet, +0x28 length of the bone, +0x2C its roll.
+= 0x18A2A4 | Cloth: sets one of the sixteen whole numbers of a bone
++8 to +0xE how far it may turn, in degrees, +0x12 bits, +0x34 and +0x36 the other bones it works with, +0x64 which wind, +0x66 to +0x6E the shapes that push it away.
+= 0x18A384 | Cloth: an angle in degrees
+= 0x18A3C0 | Cloth: a direction from an angle
+= 0x18A420 | Cloth: lets a bone follow a formula
+= 0x18A4F4 | Cloth: the same for a list of bones
+= 0x18A550 | Cloth: the same for the list all fighters have
+= 0x18A5AC | Cloth: this bone does not follow the motion any more
+= 0x18A5D0 | Cloth: sets the switches for everything
+= 0x18A5D8 | Cloth: switches something on for everything
+= 0x18A5E8 | Cloth: switches something off for everything
+= 0x18A5FC | Cloth: switches something on for one bone
+Second set of bits: 1 is in use, 4 swings, 8 follows a formula.
+= 0x18A634 | Cloth: switches something off for one bone
+= 0x18A670 | Cloth: switches something on for one bone, first set
+= 0x18A6A8 | Cloth: switches something off for one bone, first set
+= 0x18A6E4 | Cloth: no wind
+= 0x18A734 | Cloth: sets the wind from three numbers
+= 0x18A784 | Cloth: sets the wind
+The wind is at 0x1F6FA0. Each fighter gets four winds of his own made from it by chance, at 0x210540.
+= 0x18A7D4 | Cloth: remembers the place of a bone
+= 0x18A7EC | Cloth: first values for all bones
+0x70 bytes for each bone.
+= 0x18A8D0 | Cloth: makes a bone swing
+From a table with bits, pull, slowing down, stiffness, wind, limits and the bones around it. The length comes from the model.
+= 0x18AA58 | Cloth: makes a bone swing, resting at an angle
+Also changes how the bone is fixed on the model.
+= 0x18ADAC | Cloth: finds the beginnings and ends of all chains
+Has to run after all bones are set. Says Hira Check Error if a chain runs in a circle.
+= 0x18B030 | Cloth: moves one swinging bone
+Speed, pull, wind, slowing down, then limits and the shapes that push it away. At the end the bone turns towards the new place.
+= 0x18D0F8 | Cloth: moves a bone at the end of a chain, simple way
+= 0x18D59C | Cloth: one bone for one picture
+Formula first, then swinging. A bone that has just been started takes its place from the model.
+= 0x18D9D4 | Cloth: makes the shapes that push it away
+From a table with bone and thickness, in the list at 0x1F5138.
+= 0x18E13C | Cloth: all bones of a model for one picture
+Makes the wind for this fighter now and then.
+= 0x18E504 | Cloth: gives its shapes back
+= 0x18E568 | Cloth: marks bones that need to be worked out twice
+= 0x18E5CC | Cloth: all bones start again from the pose
+After the fighter was put somewhere else.
+= 0x18E628 | Cloth: empty
+= 0x18E630 | Script: its task, second copy
+Does the same as 0x14EECC. Nothing calls it directly.
