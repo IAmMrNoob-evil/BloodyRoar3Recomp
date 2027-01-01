@@ -99,9 +99,9 @@ All five are added together in each picture. `0x137598` sets everything to 0.
 | `+0x278` | `END` | time since it was over |
 | `+0x144` | `ATK` | -1: his attack cannot hit now |
 | `+0x27C` | `DIR` | in which direction it pushes |
-| `+0x280` | `POW` | how hard it pushes |
+| `+0x280` | `POW` | [damage](hits.md#damage) |
 | `+0x284` | `ANG` | how steep |
-| `+0x288` | `DMG` | damage |
+| `+0x288` | `DMG` | [weight](hits.md#how-hard-it-is): how far it pushes, how long it stuns |
 | `+0x14C` | `HIT` | hits in a row that he has landed on the opponent, guarded ones too |
 | `+0x81C` | | weight of his form |
 | `+0x820`, `+0x824`, `+0x828` | | speed, power and weakness of his form. 256 is 100 percent |
