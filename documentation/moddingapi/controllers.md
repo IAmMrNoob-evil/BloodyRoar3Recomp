@@ -34,4 +34,4 @@ static void on_pad(int player, br3_pad *pad, void *user)
 That is at the level of buttons: left is left on the screen, not "back". What a fighter makes of it is on
 [Controllers and commands](../game/controllers.md).
 
-The recomp does not make controllers vibrate yet.
+Controllers vibrate when the game wants it and vibration is on in its options. To do it from a mod, use `vibrate` in [C++](cpp.md).

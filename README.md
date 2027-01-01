@@ -127,7 +127,10 @@ minutes. When it changes something that all of the game's code uses, it takes ab
 | L1, R1, L2, R2 | Q, E, left Shift, right Shift | U, O, Y, P |
 | Start, select | Enter, Tab | Backspace, backslash |
 
-Controllers work as well, for both players. To feel hits, turn vibration on in the game itself, under **OPTIONS > CONTROLLER CONFIG**.
+Controllers work as well, for both players. To feel hits, turn vibration on in the game itself, under **OPTIONS > GAME SETTINGS**.
+
+**Saving:** the game does not save by itself at first. Turn **AUTO SAVE** on under **OPTIONS > SAVE OPTIONS**, or choose SAVE there. A save is loaded by
+itself when the game starts.
 
 | Key | |
 |---|---|
@@ -204,7 +207,6 @@ out of the game is only for you**: do not share it, also not changed.
 
 ## What is not tested
 
-- **Saving and loading** on the memory card.
 - **Any PC but one.** That one has an AMD graphics card.
 - **Downloading the compiler** with `Install.cmd`. The PC had it already.
 - **All of the game.** Fights, arcade mode and two players were played, but not every fighter, nor the endings and all the other modes.

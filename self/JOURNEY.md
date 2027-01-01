@@ -150,9 +150,12 @@ could just be copied over. Each piece had to be checked against this game first.
   - The updater told people with a ZIP that they had the newest version when they did not.
 - **~18:20** Documentation, example mods and the Blender plugin added to the release, and everything searched for files of the game and private things.
 
+- **By 21:20** **On GitHub.** The download and the updater work for everyone, also without a sign-in.
+- **~21:30** **Saving and loading tried for the first time, and it works.** Settings and a won fight were still there after closing and starting the game
+  again, saved by hand and by AUTO SAVE. An empty memory card gets the right message.
+
 ## What nobody has tried yet
 
-- Saving and loading.
 - Finishing arcade mode, the endings and most of the other game modes.
 - Every fighter. All nine stages were at least started.
 - Controller vibration with a real controller in the hand.
