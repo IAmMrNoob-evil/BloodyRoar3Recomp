@@ -15,9 +15,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(PS2X_BUILD_RECOMP "Build ps2xRecomp" ON)
 option(PS2X_BUILD_RUNTIME "Build ps2xRuntime" ON)
-option(PS2X_BUILD_ANALYZER "Build ps2xAnalyzer" ON)
+option(PS2X_BUILD_ANALYZER "Build ps2xAnalyzer (LOCAL: removed here, only needed to start a new game)" OFF)
 option(PS2X_BUILD_TEST "Build ps2xTest" ON)
-option(PS2X_BUILD_STUDIO "Build ps2xStudio" ON)
+option(PS2X_BUILD_STUDIO "Build ps2xStudio (LOCAL: removed here, we do not use it)" OFF)
 
 if(ANDROID)
     message(STATUS "Android target detected, building runtime only")

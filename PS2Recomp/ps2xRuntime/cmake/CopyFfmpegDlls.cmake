@@ -7,6 +7,9 @@ if(NOT DEFINED dest_dir OR dest_dir STREQUAL "")
 endif()
 
 file(GLOB ffmpeg_runtime_dlls "${source_dir}/*.dll")
+# LOCAL: these come with FFmpeg, but nothing in the game loads them
+list(FILTER ffmpeg_runtime_dlls EXCLUDE REGEX
+    "/(Iex|IlmThread|Imath|OpenEXR|OpenEXRCore|OpenEXRUtil|SDL2|avdevice|avfilter|avformat|freetype|harfbuzz|libwebpdecoder|libwebpdemux)(-[0-9_]+)?\\.dll$")
 if(NOT ffmpeg_runtime_dlls)
     message(FATAL_ERROR "No FFmpeg runtime DLLs found in '${source_dir}'")
 endif()
